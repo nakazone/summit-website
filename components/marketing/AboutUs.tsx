@@ -98,7 +98,7 @@ export function AboutUs({ asPage = false }: AboutUsProps) {
               </div>
             </div>
 
-            {/* Image — angular crop */}
+            {/* Logo on homepage · photo on /about */}
             <div className="relative min-h-[300px] lg:col-span-7 lg:min-h-[520px]">
               <div
                 className="absolute inset-0 overflow-hidden shadow-[0_32px_64px_-24px_rgba(28,28,31,0.35)]"
@@ -106,15 +106,35 @@ export function AboutUs({ asPage = false }: AboutUsProps) {
                   clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%)',
                 }}
               >
-                <Image
-                  src="/assets/aboutUs.jpg"
-                  alt="Summit Flooring team at work - Denver flooring contractor"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  priority={asPage}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent" />
+                {asPage ? (
+                  <>
+                    <Image
+                      src="/assets/aboutUs.jpg"
+                      alt="Summit Flooring team at work - Denver flooring contractor"
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      priority
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent" />
+                  </>
+                ) : (
+                  <div className="flex h-full min-h-[300px] flex-col items-center justify-center bg-primary px-8 py-12 lg:min-h-[520px]">
+                    <div className="absolute inset-0 border border-secondary/20" aria-hidden />
+                    <div className="absolute left-6 top-6 h-12 w-px bg-secondary/40" aria-hidden />
+                    <div className="absolute left-6 top-6 h-px w-12 bg-secondary/40" aria-hidden />
+                    <div className="absolute bottom-6 right-6 h-12 w-px bg-secondary/40" aria-hidden />
+                    <div className="absolute bottom-6 right-6 h-px w-12 bg-secondary/40" aria-hidden />
+                    <Image
+                      src="/assets/logoSummitFlooring.png"
+                      alt="Summit Flooring — Denver hardwood and LVP flooring contractor"
+                      width={420}
+                      height={327}
+                      className="relative h-auto w-full max-w-[280px] object-contain sm:max-w-[340px] lg:max-w-[400px]"
+                      priority
+                    />
+                  </div>
+                )}
               </div>
             </div>
           </div>
