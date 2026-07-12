@@ -99,7 +99,7 @@ export default function HomePage() {
           <p className="mb-10 max-w-xl text-lg leading-relaxed text-white/75">
             Get a ballpark number before you call—answer a few quick questions on our dedicated page.
           </p>
-          <CTA href="/calculator" variant="secondary" className="summit-hero-cta px-8 py-4 text-lg">
+          <CTA href="/calculator" variant="primary" className="text-lg">
             Open calculator
           </CTA>
         </div>
@@ -160,7 +160,7 @@ export default function HomePage() {
           <p className="mx-auto mb-10 max-w-xl text-lg leading-relaxed text-white/75">
             Get a free estimate today and see how we can help bring your vision to life.
           </p>
-          <CTA href="/free-estimate" variant="secondary" className="summit-hero-cta px-8 py-4 text-lg">
+          <CTA href="/free-estimate" variant="primary" className="text-lg">
             Get Free Estimate
           </CTA>
         </div>

@@ -352,7 +352,7 @@ export function EstimateModal({ open, onClose, species, grade, stain, finish, ad
                         <button
                           type="submit"
                           disabled={submitting}
-                          className="inline-flex w-full items-center justify-center rounded-lg bg-[#151517] py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#141416] disabled:cursor-not-allowed disabled:opacity-60"
+                          className="cta-button w-full disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {submitting ? 'Sending…' : 'Request My Free Estimate →'}
                         </button>

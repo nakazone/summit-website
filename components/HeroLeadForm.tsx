@@ -148,7 +148,7 @@ export function HeroLeadForm({
       <button
         type="submit"
         disabled={pending}
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-base font-semibold text-white shadow-md transition hover:bg-primary-600 disabled:opacity-60"
+        className="cta-button w-full disabled:opacity-60"
       >
         {pending ? (
           <>

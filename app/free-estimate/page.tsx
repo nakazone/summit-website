@@ -58,7 +58,7 @@ export default function FreeEstimatePage({
             <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
               <a
                 href={SITE_PHONE_TEL}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-secondary px-5 py-3 text-base font-bold text-text-dark shadow-md hover:bg-secondary-100 transition-colors"
+                className="cta-button"
               >
                 <Phone className="h-5 w-5 shrink-0" aria-hidden />
                 Call now

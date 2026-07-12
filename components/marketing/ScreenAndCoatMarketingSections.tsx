@@ -202,7 +202,7 @@ export function ScreenAndCoatMarketingSections() {
             <div className="mt-10">
               <CTA
                 href="/free-estimate"
-                variant="secondary"
+                variant="primary"
                 className="inline-flex text-lg px-10 py-4 font-semibold shadow-lg"
               >
                 {screenAndCoatMidCta.cta}

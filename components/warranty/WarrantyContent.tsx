@@ -187,14 +187,14 @@ export function WarrantyContent() {
           <div className="flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
             <CTA
               href="/free-estimate"
-              variant="secondary"
-              className="px-8 py-4 text-lg font-semibold text-text-dark"
+              variant="primary"
+              className="text-lg"
             >
               {warrantyFinalCta.primaryCta}
             </CTA>
             <a
               href={TEL_HREF}
-              className="inline-flex items-center justify-center rounded-lg border-2 border-white/90 bg-transparent px-8 py-4 text-lg font-semibold text-white transition hover:bg-white/10"
+          className="cta-button-outline-dark text-lg"
             >
               {warrantyFinalCta.secondaryCta}
             </a>

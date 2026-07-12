@@ -92,7 +92,7 @@ export function StickySummaryBar({
               <button
                 type="button"
                 onClick={onRequestQuote}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[var(--fc-accent)] px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#75624a] sm:px-4 sm:text-sm"
+                className="cta-button cta-button-sm shrink-0"
               >
                 Get Free Estimate
                 <ChevronRight className="h-4 w-4" aria-hidden />
@@ -101,7 +101,7 @@ export function StickySummaryBar({
               <button
                 type="button"
                 onClick={onIncompleteClick}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--fc-border)] bg-[var(--fc-highlight)] px-3 py-2 text-xs font-semibold text-[var(--fc-muted)] sm:px-4 sm:text-sm"
+                className="cta-button-secondary cta-button-sm shrink-0 cursor-not-allowed opacity-60"
               >
                 Get Free Estimate
                 <ChevronRight className="h-4 w-4" aria-hidden />

@@ -59,7 +59,7 @@ export function HeroSection() {
 
         <motion.a
           href="#fc-configurator"
-          className="mt-12 inline-flex items-center justify-center rounded-lg bg-[var(--fc-accent)] px-8 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#75624a]"
+          className="mt-12 cta-button text-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.35 }}

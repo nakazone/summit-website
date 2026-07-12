@@ -44,7 +44,7 @@ export function InspirationCombinations({ onApply }: Props) {
                   <button
                     type="button"
                     onClick={() => onApply(c)}
-                    className="inline-flex w-full items-center justify-center rounded-sm bg-[#151517] py-3 text-sm font-medium tracking-wide text-white transition hover:bg-[#141416]"
+                    className="cta-button w-full"
                   >
                     Apply This Look →
                   </button>

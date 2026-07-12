@@ -631,7 +631,7 @@ export default async function ServicePage({ params }: { params: { slug: string }
                   ? "Tell us about your project — rooms, timeline, pets, or ideas you already have. Our team will contact you within 1 business day to review your floors, walk you through the process, and provide a clear, no-pressure estimate."
                   : `Get a free estimate for your ${service.name.toLowerCase()} project today.`}
             </p>
-            <CTA href="/free-estimate" variant="secondary" className="px-8 py-4 text-lg font-semibold">
+            <CTA href="/free-estimate" variant="primary" className="px-8 py-4 text-lg font-semibold">
               {finalCtaCopy ? finalCtaCopy.cta : 'Get Free Estimate'}
             </CTA>
           </div>

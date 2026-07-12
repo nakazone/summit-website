@@ -246,7 +246,7 @@ export function StainColorsGallery() {
               <button
                 type="button"
                 onClick={goPrev}
-                className="inline-flex items-center gap-1 rounded-md border border-primary-100 bg-white px-4 py-2 text-sm font-semibold text-text-dark hover:border-secondary-200 hover:bg-bg-light"
+                className="cta-button-secondary cta-button-sm"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Prev
@@ -254,7 +254,7 @@ export function StainColorsGallery() {
               <button
                 type="button"
                 onClick={goNext}
-                className="inline-flex items-center gap-1 rounded-md border border-primary-100 bg-white px-4 py-2 text-sm font-semibold text-text-dark hover:border-secondary-200 hover:bg-bg-light"
+                className="cta-button-secondary cta-button-sm"
               >
                 Next
                 <ChevronRight className="h-4 w-4" />

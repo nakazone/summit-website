@@ -97,7 +97,7 @@ export function Services() {
         </div>
 
         <div className="mt-14 flex items-center gap-6">
-          <Link href="/services" className="summit-hero-cta text-sm">
+          <Link href="/services" className="cta-button cta-button-sm text-sm">
             View All Services
           </Link>
           <span className="hidden h-px flex-1 bg-white/10 sm:block" aria-hidden />

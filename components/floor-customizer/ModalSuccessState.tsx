@@ -36,13 +36,13 @@ export function ModalSuccessState({ firstName, email, summaryLine, onClose }: Pr
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex w-full items-center justify-center rounded-sm border border-[#151517] bg-white px-7 py-3.5 text-sm font-medium tracking-wide text-[#151517] transition hover:bg-[#faf7f2] sm:w-auto"
+          className="cta-button-secondary w-full sm:w-auto"
         >
           Close
         </button>
         <Link
           href="/portfolio"
-          className="inline-flex w-full items-center justify-center rounded-sm bg-[#151517] px-7 py-3.5 text-sm font-medium tracking-wide text-white no-underline transition hover:bg-[#141416] sm:w-auto"
+          className="cta-button w-full sm:w-auto"
         >
           See Our Portfolio →
         </Link>

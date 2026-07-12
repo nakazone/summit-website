@@ -30,14 +30,14 @@ export function FloatingCTABar() {
       >
         <a
           href={SITE_PHONE_TEL}
-          className="flex flex-1 items-center justify-center rounded-lg bg-green-600 px-3 py-3 text-sm font-bold text-white shadow-md transition active:scale-[0.98] hover:bg-green-700"
+          className="cta-button-secondary cta-button-sm flex-1 active:scale-[0.98]"
         >
           Call Now
         </a>
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex flex-1 items-center justify-center rounded-lg bg-primary px-3 py-3 text-sm font-bold text-white shadow-md transition active:scale-[0.98] hover:bg-primary-600"
+          className="cta-button cta-button-sm flex-1 active:scale-[0.98]"
         >
           Free Quote
         </button>

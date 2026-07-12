@@ -171,7 +171,7 @@ export function EstimateForm({ defaultService, prefilledDetails, compact = false
         </p>
         <a
           href={SITE_PHONE_TEL}
-          className="cta-button-secondary mb-4 inline-flex w-full sm:w-auto min-w-[240px] justify-center gap-2 text-base"
+        className="cta-button mb-4 inline-flex w-full sm:w-auto min-w-[240px] justify-center gap-2 text-base"
         >
           <Phone className="h-5 w-5" aria-hidden />
           Call {SITE_PHONE_DISPLAY}

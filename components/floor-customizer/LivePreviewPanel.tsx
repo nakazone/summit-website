@@ -146,7 +146,7 @@ export function LivePreviewPanel({
           <button
             type="button"
             onClick={onRequestQuote}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--fc-accent)] px-4 py-3 text-center text-sm font-semibold text-white shadow-md transition hover:bg-[#75624a]"
+            className="cta-button cta-button-sm w-full text-center"
           >
             Get My Free Estimate
             <Check className="h-4 w-4" aria-hidden />
@@ -163,7 +163,7 @@ export function LivePreviewPanel({
         <button
           type="button"
           onClick={onSaveLink}
-          className="inline-flex w-full items-center justify-center rounded-lg border border-[var(--fc-border)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--fc-foreground)] transition hover:bg-[var(--fc-highlight)]"
+          className="cta-button-secondary w-full"
         >
           {saveFeedback === 'copied' ? 'Link copied ✓' : 'Save My Selections'}
         </button>

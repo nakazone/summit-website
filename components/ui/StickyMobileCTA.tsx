@@ -17,14 +17,14 @@ export function StickyMobileCTA() {
     >
       <a
         href={SITE_PHONE_TEL}
-        className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-secondary px-3 py-3 text-sm font-bold text-text-dark shadow-md active:scale-[0.98] transition-transform"
+        className="cta-button-secondary cta-button-sm flex-1 active:scale-[0.98]"
       >
         <Phone className="h-4 w-4 shrink-0" aria-hidden />
         Call {SITE_PHONE_DISPLAY}
       </a>
       <Link
         href="/free-estimate"
-        className="flex flex-1 items-center justify-center rounded-lg bg-primary px-3 py-3 text-sm font-bold text-white text-center shadow-md active:scale-[0.98] transition-transform"
+        className="cta-button cta-button-sm flex-1 text-center active:scale-[0.98]"
       >
         Free estimate
       </Link>

@@ -299,13 +299,13 @@ export function FloorQuiz() {
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="inline-flex flex-1 items-center justify-center rounded-lg bg-primary px-4 py-3 text-center text-sm font-bold text-white shadow-md transition hover:bg-primary-600"
+              className="cta-button cta-button-sm flex-1 text-center"
             >
               Get a Free Estimate for {result.productLabel} →
             </button>
             <Link
               href={result.learnMoreHref}
-              className="inline-flex flex-1 items-center justify-center rounded-lg border-2 border-primary px-4 py-3 text-center text-sm font-bold text-primary transition hover:bg-primary/5"
+              className="cta-button-secondary cta-button-sm flex-1 text-center"
             >
               Learn More About {result.productLabel}
             </Link>

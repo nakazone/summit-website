@@ -235,7 +235,7 @@ export function CostEstimator() {
           <button
             type="submit"
             disabled={pending}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-primary-600 disabled:opacity-60"
+            className="cta-button cta-button-sm disabled:opacity-60"
           >
             {pending ? (
               <>

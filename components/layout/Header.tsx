@@ -210,13 +210,13 @@ export function Header() {
             )}
             <Link
               href="/free-estimate"
-              className="px-4 py-2 bg-secondary text-text-dark font-semibold rounded-md hover:bg-secondary-100 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 whitespace-nowrap"
+              className="cta-button cta-button-sm whitespace-nowrap"
             >
               Get Free Estimate
             </Link>
             <a
               href="tel:+17207519813"
-              className="px-4 py-2 bg-secondary text-text-dark font-semibold rounded-md hover:bg-secondary-100 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 whitespace-nowrap"
+              className="cta-button-outline-dark cta-button-sm whitespace-nowrap"
             >
               Call Now
             </a>
@@ -303,14 +303,14 @@ export function Header() {
               )}
               <Link
                 href="/free-estimate"
-                className="block w-full px-4 py-3 text-center bg-secondary text-text-dark font-semibold rounded-md hover:bg-secondary-100 transition-all"
+                className="block w-full cta-button cta-button-sm text-center"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Get Free Estimate
               </Link>
               <a
                 href="tel:+17207519813"
-                className="block w-full px-4 py-3 text-center bg-secondary text-text-dark font-semibold rounded-md hover:bg-secondary-100 transition-all"
+                className="block w-full cta-button-outline-dark cta-button-sm text-center"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Call Now

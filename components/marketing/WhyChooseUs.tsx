@@ -63,7 +63,7 @@ export function WhyChooseUs() {
         <div className="mt-12">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 border-b-2 border-secondary pb-1 text-base font-bold text-primary transition-colors hover:border-primary hover:text-primary-600"
+            className="cta-button"
           >
             Talk to Our Experts →
           </Link>

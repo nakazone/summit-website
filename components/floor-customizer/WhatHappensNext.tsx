@@ -43,14 +43,14 @@ export function WhatHappensNext({ onScheduleClick }: WhatHappensNextProps) {
             <button
               type="button"
               onClick={onScheduleClick}
-              className="inline-flex rounded-sm bg-[#151517] px-8 py-3.5 text-sm font-medium tracking-wide text-white transition hover:bg-[#141416]"
+              className="cta-button"
             >
               Schedule Your Free Consultation
             </button>
           ) : (
             <Link
               href="/free-estimate"
-              className="inline-flex rounded-sm bg-[#151517] px-8 py-3.5 text-sm font-medium tracking-wide text-white transition hover:bg-[#141416]"
+              className="cta-button"
             >
               Schedule Your Free Consultation
             </Link>

@@ -82,10 +82,10 @@ export function Hero() {
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Link href="/free-estimate" className="summit-hero-cta text-lg">
+            <Link href="/free-estimate" className="cta-button text-lg">
               Get Free Estimate
             </Link>
-            <a href={SITE_PHONE_TEL} className="summit-hero-cta-outline text-lg">
+            <a href={SITE_PHONE_TEL} className="cta-button-outline-dark text-lg">
               <Phone className="h-5 w-5" />
               Call {SITE_PHONE_DISPLAY}
             </a>

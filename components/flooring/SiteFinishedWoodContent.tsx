@@ -130,7 +130,7 @@ export function SiteFinishedWoodContent() {
             <h2 className="text-3xl font-bold text-primary sm:text-4xl">{siteFinishedTransformation.title}</h2>
             <p className="mt-5 text-lg leading-relaxed text-gray-600">{siteFinishedTransformation.body}</p>
             <div className="mt-8">
-              <CTA href="/free-estimate" variant="secondary" className="px-8 py-3 text-base">
+              <CTA href="/free-estimate" variant="primary" className="px-8 py-3 text-base">
                 Request Free Consultation
               </CTA>
             </div>
@@ -155,7 +155,7 @@ export function SiteFinishedWoodContent() {
             <div className="mt-8">
               <CTA
                 href="/free-estimate"
-                variant="secondary"
+                variant="primary"
                 className="px-10 py-4 text-lg font-semibold shadow-lg"
               >
                 {siteFinishedMidCta.cta}
@@ -205,7 +205,7 @@ export function SiteFinishedWoodContent() {
             </div>
             <Link
               href="/floor-customizer"
-              className="inline-flex shrink-0 items-center justify-center rounded-lg bg-primary px-6 py-3.5 text-center text-sm font-bold text-white shadow-md transition hover:bg-primary-700"
+              className="cta-button cta-button-sm shrink-0 text-center"
             >
               Try the Floor Customizer →
             </Link>
@@ -311,7 +311,7 @@ export function SiteFinishedWoodContent() {
             <h2 className="text-3xl font-bold text-secondary sm:text-4xl">{siteFinishedFinalCta.headline}</h2>
             <p className="mt-4 text-lg text-primary-100">{siteFinishedFinalCta.body}</p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <CTA href="/free-estimate" variant="secondary" className="px-8 py-4 text-lg font-semibold">
+              <CTA href="/free-estimate" variant="primary" className="px-8 py-4 text-lg font-semibold">
                 {siteFinishedFinalCta.primaryCta}
               </CTA>
               <a href={TEL_HREF} className="cta-button-secondary px-8 py-4 text-lg font-semibold">

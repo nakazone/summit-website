@@ -298,7 +298,7 @@ export default async function CityServiceAreaPage({
               <CTA href="/free-estimate" variant="primary" className="text-lg px-8 py-4">
                 Get Free Estimate
               </CTA>
-              <CTA href="/contact" variant="secondary" className="text-lg px-8 py-4">
+              <CTA href="/contact" variant="secondary" className="text-lg">
                 Contact Us
               </CTA>
             </div>

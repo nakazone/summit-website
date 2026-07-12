@@ -49,18 +49,38 @@
     @apply text-[4.5rem] sm:text-[6.5rem] lg:text-[7.5rem] font-black leading-none text-secondary/25 select-none tabular-nums;
   }
 
-  .summit-hero-cta {
-    @apply relative inline-flex items-center justify-center px-8 py-4 text-base font-bold tracking-wide text-text-dark bg-secondary;
+  .summit-hero-cta,
+  .cta-button {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-bold tracking-wide text-text-dark bg-secondary;
     @apply shadow-[0_0_0_1px_rgba(214,196,168,0.45),0_8px_28px_-6px_rgba(214,196,168,0.55)];
     @apply transition-all duration-300 hover:bg-secondary-100 hover:-translate-y-0.5;
+    @apply focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2;
+    @apply disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
     clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
   }
 
-  .summit-hero-cta-outline {
+  .summit-hero-cta-outline,
+  .cta-button-outline-dark {
     @apply relative inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-white;
     @apply border border-white/35 bg-white/10 backdrop-blur-sm;
     @apply transition-all duration-300 hover:border-secondary hover:bg-white/15 hover:-translate-y-0.5;
+    @apply focus:outline-none focus:ring-2 focus:ring-white/40 focus:ring-offset-2 focus:ring-offset-transparent;
+    @apply disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
     clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .cta-button-secondary,
+  .summit-hero-cta-outline-light {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-primary;
+    @apply border border-primary/20 bg-white/80;
+    @apply transition-all duration-300 hover:border-secondary hover:bg-secondary/10 hover:-translate-y-0.5;
+    @apply focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2;
+    @apply disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .cta-button-sm {
+    @apply px-4 py-2 text-sm;
   }
 
   .summit-mountain-edge-top {
@@ -102,21 +122,7 @@ img {
   content-visibility: auto;
 }
 
-/* CTA Button Styles - Summit Flooring Style */
-.cta-button {
-  @apply inline-flex items-center justify-center rounded-md px-6 py-3 text-base font-semibold text-white transition-all duration-200;
-  @apply bg-primary hover:bg-primary-600 active:bg-primary-700;
-  @apply shadow-md hover:shadow-lg hover:-translate-y-0.5;
-  @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
-}
-
-.cta-button-secondary {
-  @apply inline-flex items-center justify-center rounded-md px-6 py-3 text-base font-semibold transition-all duration-200;
-  @apply bg-secondary text-text-dark;
-  @apply hover:bg-secondary-100 active:bg-secondary-200;
-  @apply shadow-md hover:shadow-lg hover:-translate-y-0.5;
-  @apply focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2;
-}
+/* Legacy aliases — styles live in @layer components above */
 
 /* Sticky CTA */
 .sticky-cta {

@@ -86,7 +86,7 @@ export function LuxuryVinylContent() {
               ))}
             </div>
             <div className="mt-8">
-              <CTA href="/free-estimate" variant="secondary" className="px-8 py-3 text-base">
+              <CTA href="/free-estimate" variant="primary" className="px-8 py-3 text-base">
                 Request Free Consultation
               </CTA>
             </div>
@@ -138,7 +138,7 @@ export function LuxuryVinylContent() {
             <div className="mt-8">
               <CTA
                 href="/free-estimate"
-                variant="secondary"
+                variant="primary"
                 className="px-10 py-4 text-lg font-semibold shadow-lg"
               >
                 {luxuryVinylMidCta.cta}
@@ -296,7 +296,7 @@ export function LuxuryVinylContent() {
             <h2 className="text-3xl font-bold text-secondary sm:text-4xl">{luxuryVinylFinalCta.headline}</h2>
             <p className="mt-4 text-lg text-primary-100">{luxuryVinylFinalCta.body}</p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <CTA href="/free-estimate" variant="secondary" className="px-8 py-4 text-lg font-semibold">
+              <CTA href="/free-estimate" variant="primary" className="px-8 py-4 text-lg font-semibold">
                 {luxuryVinylFinalCta.primaryCta}
               </CTA>
               <a href={TEL_HREF} className="cta-button-secondary px-8 py-4 text-lg font-semibold">

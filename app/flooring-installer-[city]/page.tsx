@@ -222,7 +222,7 @@ export default async function CityLandingPage({ params }: { params: { city: stri
             <p className="text-xl mb-8 text-white/90">
               Get a free estimate for your flooring project in {city.name}, {city.state}.
             </p>
-            <CTA href="/free-estimate" variant="secondary" className="text-lg px-8 py-4">
+            <CTA href="/free-estimate" variant="primary" className="text-lg px-8 py-4">
               Get Free Estimate
             </CTA>
           </div>

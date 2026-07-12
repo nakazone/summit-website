@@ -60,7 +60,7 @@ export default async function ReviewsPage() {
               href={googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2.5 text-xs font-semibold text-white shadow-md transition hover:bg-primary-600 sm:text-sm"
+              className="cta-button cta-button-sm sm:text-sm"
             >
               View all reviews on Google
               <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
