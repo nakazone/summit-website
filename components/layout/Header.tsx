@@ -6,6 +6,7 @@ import { useState, useRef, useEffect } from 'react'
 import { Lock, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { menuServices } from '@/data/menuServices'
+import { SITE_PHONE_TEL } from '@/lib/siteConfig'
 
 type NavChild = { name: string; href: string; badge?: string }
 
@@ -215,7 +216,7 @@ export function Header() {
               Get Free Estimate
             </Link>
             <a
-              href="tel:+17207519813"
+              href={SITE_PHONE_TEL}
               className="cta-button-outline-dark cta-button-sm whitespace-nowrap"
             >
               Call Now
@@ -309,7 +310,7 @@ export function Header() {
                 Get Free Estimate
               </Link>
               <a
-                href="tel:+17207519813"
+                href={SITE_PHONE_TEL}
                 className="block w-full cta-button-outline-dark cta-button-sm text-center"
                 onClick={() => setMobileMenuOpen(false)}
               >

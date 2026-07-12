@@ -1,32 +1,33 @@
 'use client'
 
 import { useState, useCallback } from 'react'
+import Link from 'next/link'
 import { Star, ChevronLeft, ChevronRight } from 'lucide-react'
 
 const testimonials = [
   {
     id: 1,
-    name: 'Sarah Johnson',
-    city: 'Denver, CO',
+    name: 'Peter',
+    city: 'Denver metro, CO',
     rating: 5,
-    text: 'Amazing work! Our hardwood floors look brand new. The team was professional, clean, and completed the job on time. Highly recommend!',
-    service: 'Hardwood Flooring',
+    text: 'Michael and his crew are real pros. They matched darker oak hardwood to existing LVP on the stairs — the house looks like a totally different home. On time, responsive, and they brought sample colors right to the job site.',
+    service: 'Hardwood + LVP',
   },
   {
     id: 2,
-    name: 'Michael Chen',
-    city: 'Aurora, CO',
+    name: "Michael O'Connor",
+    city: 'Denver, CO',
     rating: 5,
-    text: "Installed LVP throughout our entire home. The quality is outstanding and the installation was flawless. Couldn't be happier!",
-    service: 'Vinyl Flooring',
+    text: 'Summit Flooring provided exceptional service — professional, punctual, and thorough. The workmanship was outstanding and pricing was transparent and fair. I would confidently recommend them to anyone seeking superior flooring services.',
+    service: 'Full service',
   },
   {
     id: 3,
-    name: 'Emily Rodriguez',
-    city: 'Lakewood, CO',
+    name: 'Joseph Leonard',
+    city: 'Denver, CO',
     rating: 5,
-    text: "Epoxy floor in our garage exceeded expectations. It's been a year and it still looks perfect. Great value for the money.",
-    service: 'Epoxy Flooring',
+    text: "From start to finish, Summit Flooring are the best at what they do. Passionate, professional, and they know exactly how to bring hardwood floors back to life. You will not be disappointed.",
+    service: 'Hardwood refinishing',
   },
 ]
 
@@ -47,7 +48,6 @@ export function Testimonials() {
     <section className="relative bg-primary py-20 text-white lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left: header + nav */}
           <div className="lg:col-span-4">
             <span className="summit-section-label mb-4 block text-secondary">Client Voices</span>
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -55,19 +55,23 @@ export function Testimonials() {
             </h2>
             <div className="summit-accent-line mt-5 bg-secondary" />
             <p className="mt-6 text-sm leading-relaxed text-white/65">
-              Don&apos;t just take our word for it — hear from homeowners across the Denver metro.
+              Real reviews from Denver-area homeowners — hardwood, refinishing, and LVP projects.
             </p>
-            <a
+            <Link
               href="/reviews"
               className="mt-8 inline-block border border-secondary/40 px-4 py-3 transition-colors hover:border-secondary hover:bg-secondary/10"
             >
-              <div className="text-secondary text-sm font-bold tracking-wider">★★★★★ Google Reviews</div>
+              <div className="flex items-center gap-1 text-secondary text-sm font-bold tracking-wider">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="h-3.5 w-3.5 fill-secondary text-secondary" />
+                ))}
+                <span className="ml-1">Google Reviews</span>
+              </div>
               <div className="mt-1 text-[10px] font-semibold uppercase tracking-widest text-white/70">
                 Hardwood Flooring Specialists
               </div>
-            </a>
+            </Link>
 
-            {/* Carousel controls */}
             <div className="mt-10 flex items-center gap-3">
               <button
                 type="button"
@@ -91,7 +95,6 @@ export function Testimonials() {
             </div>
           </div>
 
-          {/* Right: featured quote */}
           <div className="relative lg:col-span-8">
             <span className="summit-quote-mark absolute -left-2 -top-6 select-none" aria-hidden>
               &ldquo;
@@ -116,7 +119,6 @@ export function Testimonials() {
               </footer>
             </blockquote>
 
-            {/* Dot indicators */}
             <div className="mt-8 flex gap-2">
               {testimonials.map((t, i) => (
                 <button
@@ -133,13 +135,10 @@ export function Testimonials() {
           </div>
         </div>
 
-        <div className="mt-12 text-center lg:text-left">
-          <a
-            href="/reviews"
-            className="inline-flex items-center gap-1 border-b border-secondary/60 pb-0.5 text-sm font-semibold text-secondary transition-colors hover:border-secondary hover:text-secondary-100"
-          >
+        <div className="mt-12">
+          <Link href="/reviews" className="cta-button-secondary cta-button-sm inline-flex border-white/20 bg-transparent text-white hover:border-secondary hover:bg-secondary/10">
             Read More Reviews →
-          </a>
+          </Link>
         </div>
       </div>
     </section>

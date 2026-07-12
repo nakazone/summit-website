@@ -1,11 +1,11 @@
 import Image from 'next/image'
-import { Award, MapPin, Users, Heart } from 'lucide-react'
+import { Award, MapPin, Users, Star } from 'lucide-react'
 
 const highlights = [
   { icon: Award, value: '10+', label: 'Years of Experience' },
   { icon: MapPin, value: 'Denver Metro', label: 'Service Area' },
   { icon: Users, value: '500+', label: 'Happy Customers' },
-  { icon: Heart, value: '5-Star', label: 'Rated on Google' },
+  { icon: Star, value: '5-Star', label: 'Rated on Google' },
 ]
 
 const milestones = [
@@ -14,15 +14,13 @@ const milestones = [
 ]
 
 type AboutUsProps = {
-  /** Standalone /about page — adds page hero, uses h1, skips homepage mountain edge */
   asPage?: boolean
 }
 
 export function AboutUs({ asPage = false }: AboutUsProps) {
-
   return (
     <>
-      {asPage ? (
+      {asPage && (
         <section className="relative overflow-hidden bg-primary py-16 text-white lg:py-24">
           <div
             className="absolute inset-0 opacity-20"
@@ -54,52 +52,26 @@ export function AboutUs({ asPage = false }: AboutUsProps) {
             </p>
           </div>
         </section>
-      ) : (
-        <div
-          className="absolute left-0 right-0 top-0 h-16 bg-primary"
-          style={{
-            clipPath: 'polygon(0 0, 100% 0, 100% 100%, 82% 40%, 64% 100%, 46% 35%, 28% 100%, 10% 45%, 0 100%)',
-          }}
-          aria-hidden
-        />
       )}
 
       <section
         id={asPage ? undefined : 'about'}
-        className={`relative bg-white pb-24 lg:pb-32 ${asPage ? 'pt-16 lg:pt-20' : 'scroll-mt-24 pt-20 lg:pt-28'}`}
+        className={`relative bg-white pb-24 lg:pb-32 ${asPage ? 'pt-16 lg:pt-20' : 'scroll-mt-24 pt-12 lg:pt-16'}`}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {!asPage && (
+          <div
+            className="pointer-events-none absolute left-0 right-0 top-0 z-10 h-12 bg-primary lg:h-16"
+            style={{
+              clipPath: 'polygon(0 0, 100% 0, 100% 100%, 82% 40%, 64% 100%, 46% 35%, 28% 100%, 10% 45%, 0 100%)',
+            }}
+            aria-hidden
+          />
+        )}
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Editorial header column */}
-            <div className="relative lg:col-span-5 lg:pt-4">
-              <span className="summit-editorial-num absolute -left-1 -top-6 hidden lg:block" aria-hidden>
-                01
-              </span>
-              <span className="summit-section-label mb-4 block">Our Story</span>
-              <h2 className="relative text-3xl font-extrabold leading-tight tracking-tight text-primary sm:text-4xl lg:text-[2.75rem]">
-                Built on craftsmanship.
-                <span className="mt-1 block text-secondary">Elevated in Denver.</span>
-              </h2>
-              <div className="summit-accent-line mt-6" />
-
-              {/* Timeline */}
-              <div className="mt-10 space-y-0 border-l-2 border-secondary/40 pl-6">
-                {milestones.map((m) => (
-                  <div key={m.year} className="relative pb-8 last:pb-0">
-                    <span
-                      className="absolute -left-[calc(1.5rem+5px)] top-1 h-2.5 w-2.5 rotate-45 border border-secondary bg-white"
-                      aria-hidden
-                    />
-                    <div className="text-2xl font-black tabular-nums text-primary">{m.year}</div>
-                    <div className="text-sm font-semibold text-secondary">{m.place}</div>
-                    <p className="mt-1 text-sm text-text-light">{m.note}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Logo on homepage · photo on /about */}
-            <div className="relative min-h-[300px] lg:col-span-7 lg:min-h-[520px]">
+            {/* Logo first on mobile, right column on desktop */}
+            <div className="relative order-1 min-h-[260px] lg:order-2 lg:col-span-7 lg:min-h-[480px]">
               <div
                 className="absolute inset-0 overflow-hidden shadow-[0_32px_64px_-24px_rgba(28,28,31,0.35)]"
                 style={{
@@ -119,7 +91,7 @@ export function AboutUs({ asPage = false }: AboutUsProps) {
                     <div className="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent" />
                   </>
                 ) : (
-                  <div className="flex h-full min-h-[300px] flex-col items-center justify-center bg-primary px-8 py-12 lg:min-h-[520px]">
+                  <div className="flex h-full min-h-[260px] flex-col items-center justify-center bg-primary px-8 py-10 lg:min-h-[480px]">
                     <div className="absolute inset-0 border border-secondary/20" aria-hidden />
                     <div className="absolute left-6 top-6 h-12 w-px bg-secondary/40" aria-hidden />
                     <div className="absolute left-6 top-6 h-px w-12 bg-secondary/40" aria-hidden />
@@ -130,16 +102,41 @@ export function AboutUs({ asPage = false }: AboutUsProps) {
                       alt="Summit Flooring — Denver hardwood and LVP flooring contractor"
                       width={420}
                       height={327}
-                      className="relative h-auto w-full max-w-[280px] object-contain sm:max-w-[340px] lg:max-w-[400px]"
+                      className="relative h-auto w-full max-w-[240px] object-contain sm:max-w-[320px] lg:max-w-[380px]"
                       priority
                     />
                   </div>
                 )}
               </div>
             </div>
+
+            <div className="relative order-2 lg:order-1 lg:col-span-5 lg:pt-4">
+              <span className="summit-editorial-num absolute -left-1 -top-4 hidden lg:block" aria-hidden>
+                01
+              </span>
+              <span className="summit-section-label mb-4 block">Our Story</span>
+              <h2 className="relative text-3xl font-extrabold leading-tight tracking-tight text-primary sm:text-4xl lg:text-[2.75rem]">
+                Built on craftsmanship.
+                <span className="mt-1 block text-secondary">Elevated in Denver.</span>
+              </h2>
+              <div className="summit-accent-line mt-6" />
+
+              <div className="mt-10 space-y-0 border-l-2 border-secondary/40 pl-6">
+                {milestones.map((m) => (
+                  <div key={m.year} className="relative pb-8 last:pb-0">
+                    <span
+                      className="absolute -left-[calc(1.5rem+5px)] top-1 h-2.5 w-2.5 rotate-45 border border-secondary bg-white"
+                      aria-hidden
+                    />
+                    <div className="text-2xl font-black tabular-nums text-primary">{m.year}</div>
+                    <div className="text-sm font-semibold text-secondary">{m.place}</div>
+                    <p className="mt-1 text-sm text-text-light">{m.note}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Body copy — full width below */}
           <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16">
             <div className="space-y-5 text-text-light">
               <p className="text-lg font-medium leading-relaxed text-text-dark">
@@ -170,15 +167,20 @@ export function AboutUs({ asPage = false }: AboutUsProps) {
             </div>
           </div>
 
-          {/* Stats strip */}
           <div className="mt-16 grid grid-cols-2 divide-x divide-y divide-secondary/30 border border-secondary/30 lg:grid-cols-4 lg:divide-y-0">
-            {highlights.map((item, index) => (
+            {highlights.map((item, index) => {
+              const Icon = item.icon
+              const isStar = Icon === Star
+              return (
               <div key={index} className="flex flex-col gap-2 px-5 py-6 sm:px-8 sm:py-8">
-                <item.icon className="h-5 w-5 text-secondary" aria-hidden />
+                <Icon
+                  className={`h-5 w-5 text-secondary ${isStar ? 'fill-secondary' : ''}`}
+                  aria-hidden
+                />
                 <span className="text-2xl font-black tabular-nums text-primary sm:text-3xl">{item.value}</span>
                 <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">{item.label}</p>
               </div>
-            ))}
+            )})}
           </div>
         </div>
       </section>

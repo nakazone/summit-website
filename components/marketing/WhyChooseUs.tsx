@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { CheckCircle, Award, Clock, Shield } from 'lucide-react'
+import { Award, Clock, Shield, ClipboardCheck } from 'lucide-react'
 
 const features = [
   {
@@ -18,7 +18,7 @@ const features = [
     description: 'All our work comes with comprehensive warranties for your peace of mind',
   },
   {
-    icon: CheckCircle,
+    icon: ClipboardCheck,
     title: 'Free Estimates',
     description: 'No obligation estimates - we make it easy to get started',
   },
