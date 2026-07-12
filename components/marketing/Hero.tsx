@@ -55,13 +55,6 @@ export function Hero() {
         {/* Dramatic summit overlay — dark base rising to lighter center */}
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-primary/75 to-black/55" />
         <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/60 via-transparent to-black/40" />
-        {/* Subtle peak silhouette at bottom */}
-        <div
-          className="absolute bottom-0 left-0 right-0 z-10 h-32 bg-gradient-to-t from-primary to-transparent opacity-90"
-          style={{
-            clipPath: 'polygon(0 100%, 0 40%, 20% 70%, 38% 30%, 55% 65%, 72% 20%, 88% 55%, 100% 25%, 100% 100%)',
-          }}
-        />
       </div>
 
       <div className="relative z-20 mx-auto flex min-h-screen w-full max-w-7xl items-center px-4 py-28 sm:px-6 lg:px-8 lg:py-32">

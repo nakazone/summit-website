@@ -56,18 +56,8 @@ export function AboutUs({ asPage = false }: AboutUsProps) {
 
       <section
         id={asPage ? undefined : 'about'}
-        className={`relative bg-white pb-24 lg:pb-32 ${asPage ? 'pt-16 lg:pt-20' : 'scroll-mt-24 pt-12 lg:pt-16'}`}
+        className={`relative bg-white pb-24 lg:pb-32 ${asPage ? 'pt-16 lg:pt-20' : 'scroll-mt-24 pt-20 lg:pt-28'}`}
       >
-        {!asPage && (
-          <div
-            className="pointer-events-none absolute left-0 right-0 top-0 z-10 h-12 bg-primary lg:h-16"
-            style={{
-              clipPath: 'polygon(0 0, 100% 0, 100% 100%, 82% 40%, 64% 100%, 46% 35%, 28% 100%, 10% 45%, 0 100%)',
-            }}
-            aria-hidden
-          />
-        )}
-
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Logo first on mobile, right column on desktop */}
