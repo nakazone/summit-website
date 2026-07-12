@@ -24,7 +24,7 @@ export function PremiumHeroSection({
   return (
     <section
       className={cn(
-        'relative flex min-h-screen min-h-[100dvh] min-h-[100svh] flex-col justify-center py-16 md:py-20',
+        'relative flex min-h-screen min-h-[100dvh] min-h-[100svh] flex-col justify-center overflow-hidden py-16 md:py-20',
         sectionClassName,
       )}
     >
@@ -33,16 +33,23 @@ export function PremiumHeroSection({
           src={imageSrc}
           alt={imageAlt}
           fill
-          className="object-cover object-center opacity-60"
+          className="object-cover object-center"
           sizes="100vw"
           priority={priority}
         />
         <div
-          className="absolute inset-0 bg-gradient-to-br from-primary-900/18 via-primary/12 to-primary-600/10"
+          className="absolute inset-0 bg-gradient-to-t from-black/85 via-primary/70 to-black/50"
           aria-hidden
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-black/10"
+          className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/30"
+          aria-hidden
+        />
+        <div
+          className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-primary to-transparent opacity-95"
+          style={{
+            clipPath: 'polygon(0 100%, 0 50%, 22% 80%, 45% 35%, 62% 70%, 78% 25%, 100% 60%, 100% 100%)',
+          }}
           aria-hidden
         />
       </div>
@@ -55,7 +62,7 @@ export function PremiumHeroSection({
   )
 }
 
-/** Frosted panel — same chrome as /flooring/site-finished-wood hero card. */
+/** Frosted panel — angular chrome matching Summit brand. */
 export function PremiumHeroGlassPanel({
   children,
   className,
@@ -66,9 +73,12 @@ export function PremiumHeroGlassPanel({
   return (
     <div
       className={cn(
-        'rounded-2xl border border-white/55 bg-white/75 px-6 py-8 shadow-[0_8px_40px_-8px_rgba(0,0,0,0.12)] backdrop-blur-md ring-1 ring-black/[0.04] sm:px-9 sm:py-10',
+        'border border-white/20 bg-primary/80 px-6 py-8 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.6)] backdrop-blur-md sm:px-9 sm:py-10',
         className,
       )}
+      style={{
+        clipPath: 'polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px))',
+      }}
     >
       {children}
     </div>

@@ -26,39 +26,46 @@ const features = [
 
 export function WhyChooseUs() {
   return (
-    <section className="py-16 lg:py-24 bg-bg-light">
+    <section className="relative overflow-hidden bg-secondary-50 py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-primary mb-4">
-            Why Choose Us?
-          </h2>
-          <p className="text-lg text-gray-600">
-            Experience the difference of working with flooring professionals
+        <div className="mb-14 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="summit-section-label mb-3 block">The Summit Difference</span>
+            <h2 className="text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
+              Why Choose Us?
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-text-light sm:text-base">
+            Experience the difference of working with flooring professionals who treat every project
+            as a climb to the top.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* Horizontal numbered items with gold dividers */}
+        <div className="grid grid-cols-1 divide-y divide-secondary/40 border-y border-secondary/40 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
           {features.map((feature, index) => (
-            <div key={index} className="text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-full mb-4 shadow-md">
-                <feature.icon className="h-8 w-8 text-white" />
+            <div key={index} className="group px-0 py-8 first:lg:pl-0 lg:px-8 lg:py-10">
+              <div className="mb-5 flex items-baseline gap-3">
+                <span className="text-4xl font-black tabular-nums text-secondary/60 transition-colors group-hover:text-secondary">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="h-px flex-1 bg-secondary/30" aria-hidden />
               </div>
-              <h3 className="text-xl font-semibold text-primary mb-2">
-                {feature.title}
-              </h3>
-              <p className="text-text-light">
-                {feature.description}
-              </p>
+              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center border border-primary/10 bg-white">
+                <feature.icon className="h-5 w-5 text-primary" />
+              </div>
+              <h3 className="mb-2 text-lg font-bold text-primary">{feature.title}</h3>
+              <p className="text-sm leading-relaxed text-text-light">{feature.description}</p>
             </div>
           ))}
         </div>
 
-        <div className="text-center mt-12">
+        <div className="mt-12">
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-md px-6 py-3 text-base font-semibold text-white bg-primary hover:bg-primary-600 transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+            className="inline-flex items-center gap-2 border-b-2 border-secondary pb-1 text-base font-bold text-primary transition-colors hover:border-primary hover:text-primary-600"
           >
-            Talk to Our Experts
+            Talk to Our Experts →
           </Link>
         </div>
       </div>

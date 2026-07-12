@@ -14,13 +14,13 @@ export default function FloorCustomizerLayout({ children }: { children: ReactNod
       style={
         {
           ['--fc-background' as string]: '#FAFAF8',
-          ['--fc-foreground' as string]: '#1A1A1A',
-          ['--fc-accent' as string]: '#8B7355',
-          ['--fc-accent-light' as string]: '#C4A882',
-          ['--fc-border' as string]: '#E8E4DE',
+          ['--fc-foreground' as string]: '#151517',
+          ['--fc-accent' as string]: '#d6c4a8',
+          ['--fc-accent-light' as string]: '#e4d6c4',
+          ['--fc-border' as string]: '#e4e4e6',
           ['--fc-muted' as string]: '#6B6560',
           ['--fc-card' as string]: '#FFFFFF',
-          ['--fc-highlight' as string]: '#F5F0E8',
+          ['--fc-highlight' as string]: '#faf7f2',
         } as CSSProperties
       }
     >

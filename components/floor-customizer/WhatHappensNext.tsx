@@ -16,9 +16,9 @@ type WhatHappensNextProps = {
 
 export function WhatHappensNext({ onScheduleClick }: WhatHappensNextProps) {
   return (
-    <section className="border-t border-[#E8E4DE] bg-white py-16 lg:py-24">
+    <section className="border-t border-[#e4e4e6] bg-white py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="font-[family-name:var(--font-playfair)] text-center text-3xl font-semibold text-[#1A1A1A] sm:text-4xl">
+        <h2 className="font-[family-name:var(--font-playfair)] text-center text-3xl font-semibold text-[#151517] sm:text-4xl">
           Ready to Move Forward?
         </h2>
         <div className="mt-12 grid gap-8 md:grid-cols-3">
@@ -29,11 +29,11 @@ export function WhatHappensNext({ onScheduleClick }: WhatHappensNextProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
-              className="relative rounded-sm border border-[#E8E4DE] bg-[#FAFAF8] p-6 text-center"
+              className="relative rounded-sm border border-[#e4e4e6] bg-[#FAFAF8] p-6 text-center"
             >
               <p className="text-2xl">{s.n}</p>
-              <h3 className="mt-2 text-lg font-semibold text-[#1A1A1A]">{s.title}</h3>
-              <p className="mt-1 text-sm font-semibold text-[#8B7355]">{s.sub}</p>
+              <h3 className="mt-2 text-lg font-semibold text-[#151517]">{s.title}</h3>
+              <p className="mt-1 text-sm font-semibold text-[#d6c4a8]">{s.sub}</p>
               <p className="mt-3 text-sm text-[#6B6560]">{s.body}</p>
             </motion.div>
           ))}
@@ -43,14 +43,14 @@ export function WhatHappensNext({ onScheduleClick }: WhatHappensNextProps) {
             <button
               type="button"
               onClick={onScheduleClick}
-              className="inline-flex rounded-sm bg-[#1A1A1A] px-8 py-3.5 text-sm font-medium tracking-wide text-white transition hover:bg-[#3A3A3A]"
+              className="inline-flex rounded-sm bg-[#151517] px-8 py-3.5 text-sm font-medium tracking-wide text-white transition hover:bg-[#141416]"
             >
               Schedule Your Free Consultation
             </button>
           ) : (
             <Link
               href="/free-estimate"
-              className="inline-flex rounded-sm bg-[#1A1A1A] px-8 py-3.5 text-sm font-medium tracking-wide text-white transition hover:bg-[#3A3A3A]"
+              className="inline-flex rounded-sm bg-[#151517] px-8 py-3.5 text-sm font-medium tracking-wide text-white transition hover:bg-[#141416]"
             >
               Schedule Your Free Consultation
             </Link>

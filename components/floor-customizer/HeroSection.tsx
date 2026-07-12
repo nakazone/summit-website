@@ -11,7 +11,7 @@ export function HeroSection() {
       <div
         className="absolute inset-0 opacity-[0.35]"
         style={{
-          backgroundImage: `linear-gradient(135deg, #C4A88222 0%, transparent 50%), url(/assets/project2.jpg)`,
+          backgroundImage: `linear-gradient(135deg, #e4d6c422 0%, transparent 50%), url(/assets/project2.jpg)`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}

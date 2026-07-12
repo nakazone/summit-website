@@ -1,4 +1,7 @@
-import { Star } from 'lucide-react'
+'use client'
+
+import { useState, useCallback } from 'react'
+import { Star, ChevronLeft, ChevronRight } from 'lucide-react'
 
 const testimonials = [
   {
@@ -14,7 +17,7 @@ const testimonials = [
     name: 'Michael Chen',
     city: 'Aurora, CO',
     rating: 5,
-    text: 'Installed LVP throughout our entire home. The quality is outstanding and the installation was flawless. Couldn\'t be happier!',
+    text: "Installed LVP throughout our entire home. The quality is outstanding and the installation was flawless. Couldn't be happier!",
     service: 'Vinyl Flooring',
   },
   {
@@ -22,62 +25,118 @@ const testimonials = [
     name: 'Emily Rodriguez',
     city: 'Lakewood, CO',
     rating: 5,
-    text: 'Epoxy floor in our garage exceeded expectations. It\'s been a year and it still looks perfect. Great value for the money.',
+    text: "Epoxy floor in our garage exceeded expectations. It's been a year and it still looks perfect. Great value for the money.",
     service: 'Epoxy Flooring',
   },
 ]
 
 export function Testimonials() {
+  const [active, setActive] = useState(0)
+  const total = testimonials.length
+
+  const go = useCallback(
+    (dir: -1 | 1) => {
+      setActive((i) => (i + dir + total) % total)
+    },
+    [total],
+  )
+
+  const current = testimonials[active]
+
   return (
-    <section className="py-16 lg:py-24 bg-white">
+    <section className="relative bg-primary py-20 text-white lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-primary mb-4">
-            What Our Customers Say
-          </h2>
-          <p className="text-lg text-gray-600 mb-4">
-            Don&apos;t just take our word for it - see what our customers have to say
-          </p>
-          <a
-            href="/reviews"
-            className="inline-block bg-primary/5 border border-primary/20 rounded-md px-4 py-2 hover:bg-primary/10 hover:border-primary/30 transition-colors"
-          >
-            <div className="text-secondary text-base font-semibold mb-1 text-center tracking-wider">
-              ★★★★★ Google Reviews
-            </div>
-            <div className="text-primary text-xs font-semibold text-center uppercase tracking-wide">
-              Hardwood Flooring Specialists
-            </div>
-          </a>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {testimonials.map((testimonial) => (
-            <div
-              key={testimonial.id}
-              className="bg-gray-50 rounded-lg p-6 shadow-sm"
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left: header + nav */}
+          <div className="lg:col-span-4">
+            <span className="summit-section-label mb-4 block text-secondary">Client Voices</span>
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+              What Our Customers Say
+            </h2>
+            <div className="summit-accent-line mt-5 bg-secondary" />
+            <p className="mt-6 text-sm leading-relaxed text-white/65">
+              Don&apos;t just take our word for it — hear from homeowners across the Denver metro.
+            </p>
+            <a
+              href="/reviews"
+              className="mt-8 inline-block border border-secondary/40 px-4 py-3 transition-colors hover:border-secondary hover:bg-secondary/10"
             >
-              <div className="flex items-center gap-1 mb-4">
-                {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="h-5 w-5 fill-secondary text-secondary" />
-                ))}
+              <div className="text-secondary text-sm font-bold tracking-wider">★★★★★ Google Reviews</div>
+              <div className="mt-1 text-[10px] font-semibold uppercase tracking-widest text-white/70">
+                Hardwood Flooring Specialists
               </div>
-              <p className="text-text-dark mb-4 italic">
-                &quot;{testimonial.text}&quot;
-              </p>
-              <div>
-                <div className="font-semibold text-text-dark">{testimonial.name}</div>
-                <div className="text-sm text-text-light">{testimonial.city}</div>
-                <div className="text-sm text-primary mt-1">{testimonial.service}</div>
-              </div>
+            </a>
+
+            {/* Carousel controls */}
+            <div className="mt-10 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                className="flex h-10 w-10 items-center justify-center border border-white/20 transition-colors hover:border-secondary hover:text-secondary"
+                aria-label="Previous testimonial"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                className="flex h-10 w-10 items-center justify-center border border-white/20 transition-colors hover:border-secondary hover:text-secondary"
+                aria-label="Next testimonial"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+              <span className="ml-2 text-sm tabular-nums text-white/50">
+                {String(active + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+              </span>
             </div>
-          ))}
+          </div>
+
+          {/* Right: featured quote */}
+          <div className="relative lg:col-span-8">
+            <span className="summit-quote-mark absolute -left-2 -top-6 select-none" aria-hidden>
+              &ldquo;
+            </span>
+            <blockquote className="relative pt-8">
+              <p className="font-serif text-2xl font-light italic leading-relaxed text-white/95 sm:text-3xl lg:text-[2rem] lg:leading-snug">
+                {current.text}
+              </p>
+              <footer className="mt-10 flex flex-col gap-4 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <div className="text-lg font-bold text-white">{current.name}</div>
+                  <div className="text-sm text-white/55">{current.city}</div>
+                  <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-secondary">
+                    {current.service}
+                  </div>
+                </div>
+                <div className="flex items-center gap-1">
+                  {[...Array(current.rating)].map((_, i) => (
+                    <Star key={i} className="h-5 w-5 fill-secondary text-secondary" />
+                  ))}
+                </div>
+              </footer>
+            </blockquote>
+
+            {/* Dot indicators */}
+            <div className="mt-8 flex gap-2">
+              {testimonials.map((t, i) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  className={`h-1 transition-all duration-300 ${
+                    i === active ? 'w-8 bg-secondary' : 'w-4 bg-white/25 hover:bg-white/40'
+                  }`}
+                  aria-label={`Go to testimonial ${i + 1}`}
+                />
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="text-center mt-12">
+        <div className="mt-12 text-center lg:text-left">
           <a
             href="/reviews"
-            className="text-primary font-semibold hover:underline"
+            className="inline-flex items-center gap-1 border-b border-secondary/60 pb-0.5 text-sm font-semibold text-secondary transition-colors hover:border-secondary hover:text-secondary-100"
           >
             Read More Reviews →
           </a>

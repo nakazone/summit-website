@@ -62,7 +62,7 @@ export function Step1Species({ selected, onSelect }: Props) {
               <div className="relative aspect-[3/2] w-full bg-[var(--fc-highlight)]">
                 <Image src={s.image} alt="" fill className="object-cover" sizes="(max-width:640px) 100vw,50vw" />
                 {(s.popular || s.tag) && (
-                  <span className="absolute left-2 top-2 rounded-sm border border-[#C4A882] bg-[#F5F0E8] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8B7355]">
+                  <span className="absolute left-2 top-2 rounded-sm border border-[#e4d6c4] bg-[#faf7f2] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#d6c4a8]">
                     {s.tag ?? 'Popular Choice'}
                   </span>
                 )}

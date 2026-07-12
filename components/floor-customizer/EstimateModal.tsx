@@ -21,7 +21,7 @@ const playfair = Playfair_Display({
 
 const modalLabelClass = 'mb-1.5 block text-xs font-semibold uppercase tracking-wide text-[#6B6560]'
 const modalFieldClass =
-  'w-full rounded-sm border border-[#E8E4DE] bg-[#FAFAF8] px-4 py-3 text-sm text-[#1A1A1A] transition focus:border-[#8B7355] focus:outline-none focus:ring-2 focus:ring-[#8B7355]/25'
+  'w-full rounded-sm border border-[#e4e4e6] bg-[#FAFAF8] px-4 py-3 text-sm text-[#151517] transition focus:border-[#d6c4a8] focus:outline-none focus:ring-2 focus:ring-[#d6c4a8]/25'
 const modalFieldErrorClass = 'border-red-600'
 
 type Props = {
@@ -216,7 +216,7 @@ export function EstimateModal({ open, onClose, species, grade, stain, finish, ad
               className="relative flex max-h-[100dvh] w-full max-w-lg flex-col overflow-hidden bg-white shadow-2xl sm:max-h-[min(92vh,880px)] sm:rounded-sm"
               onMouseDown={(e) => e.stopPropagation()}
             >
-              <div className="flex shrink-0 items-center justify-between border-b border-[#E8E4DE] bg-white px-4 py-3 sm:px-5">
+              <div className="flex shrink-0 items-center justify-between border-b border-[#e4e4e6] bg-white px-4 py-3 sm:px-5">
                 <Image
                   src="/assets/logoSummitFlooring.png"
                   alt="Summit Flooring"
@@ -227,7 +227,7 @@ export function EstimateModal({ open, onClose, species, grade, stain, finish, ad
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-sm p-2 text-[#6B6560] transition hover:bg-[#F5F0E8]"
+                  className="rounded-sm p-2 text-[#6B6560] transition hover:bg-[#faf7f2]"
                   aria-label="Close"
                 >
                   <X className="h-5 w-5" />
@@ -258,15 +258,15 @@ export function EstimateModal({ open, onClose, species, grade, stain, finish, ad
                     >
                       <h2
                         id={titleId}
-                        className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#1A1A1A] sm:text-3xl"
+                        className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#151517] sm:text-3xl"
                       >
                         Get Your Free Estimate
                       </h2>
                       <p className="mt-2 text-sm text-[#6B6560]">We&apos;ll contact you within 1 business day.</p>
 
-                      <div className="mt-6 rounded-sm border border-[#C4A882] bg-[#F5F0E8] p-4 sm:p-5">
+                      <div className="mt-6 rounded-sm border border-[#e4d6c4] bg-[#faf7f2] p-4 sm:p-5">
                         <p className="text-xs font-semibold uppercase tracking-wide text-[#6B6560]">Your floor selections</p>
-                        <p className="mt-2 text-sm font-medium leading-relaxed text-[#1A1A1A]">
+                        <p className="mt-2 text-sm font-medium leading-relaxed text-[#151517]">
                           {summaryLine}
                         </p>
                       </div>
@@ -352,7 +352,7 @@ export function EstimateModal({ open, onClose, species, grade, stain, finish, ad
                         <button
                           type="submit"
                           disabled={submitting}
-                          className="inline-flex w-full items-center justify-center rounded-lg bg-[#1A1A1A] py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#3A3A3A] disabled:cursor-not-allowed disabled:opacity-60"
+                          className="inline-flex w-full items-center justify-center rounded-lg bg-[#151517] py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#141416] disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {submitting ? 'Sending…' : 'Request My Free Estimate →'}
                         </button>
@@ -363,11 +363,11 @@ export function EstimateModal({ open, onClose, species, grade, stain, finish, ad
                         </p>
                         <div className="relative py-2 text-center text-xs text-[#6B6560]">
                           <span className="relative z-[1] bg-white px-2">or</span>
-                          <div className="absolute left-0 right-0 top-1/2 z-0 h-px bg-[#E8E4DE]" aria-hidden />
+                          <div className="absolute left-0 right-0 top-1/2 z-0 h-px bg-[#e4e4e6]" aria-hidden />
                         </div>
-                        <p className="text-center text-sm text-[#1A1A1A]">
+                        <p className="text-center text-sm text-[#151517]">
                           <span className="font-medium">Prefer a call?</span>{' '}
-                          <a href={SITE_PHONE_TEL} className="font-semibold text-[#8B7355] underline-offset-2 hover:underline">
+                          <a href={SITE_PHONE_TEL} className="font-semibold text-[#d6c4a8] underline-offset-2 hover:underline">
                             {SITE_PHONE_DISPLAY}
                           </a>
                         </p>

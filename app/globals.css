@@ -8,11 +8,11 @@
 @layer base {
   :root {
     --font-inter: 'Inter', system-ui, sans-serif;
-    --primary-color: #1a2036;
-    --primary-hover: #252b47;
-    --secondary-color: #d6b598;
-    --secondary-hover: #e0c4a8;
-    --text-dark: #1a2036;
+    --primary-color: #1c1c1f;
+    --primary-hover: #141416;
+    --secondary-color: #d6c4a8;
+    --secondary-hover: #e4d6c4;
+    --text-dark: #151517;
     --text-light: #4a5568;
     --text-muted: #718096;
     --bg-light: #f7f8fc;
@@ -34,7 +34,51 @@
   .text-balance {
     text-wrap: balance;
   }
+}
 
+@layer components {
+  .summit-accent-line {
+    @apply h-px w-14 bg-secondary;
+  }
+
+  .summit-section-label {
+    @apply text-[11px] font-bold uppercase tracking-[0.22em] text-secondary;
+  }
+
+  .summit-editorial-num {
+    @apply text-[4.5rem] sm:text-[6.5rem] lg:text-[7.5rem] font-black leading-none text-secondary/25 select-none tabular-nums;
+  }
+
+  .summit-hero-cta {
+    @apply relative inline-flex items-center justify-center px-8 py-4 text-base font-bold tracking-wide text-text-dark bg-secondary;
+    @apply shadow-[0_0_0_1px_rgba(214,196,168,0.45),0_8px_28px_-6px_rgba(214,196,168,0.55)];
+    @apply transition-all duration-300 hover:bg-secondary-100 hover:-translate-y-0.5;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .summit-hero-cta-outline {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-white;
+    @apply border border-white/35 bg-white/10 backdrop-blur-sm;
+    @apply transition-all duration-300 hover:border-secondary hover:bg-white/15 hover:-translate-y-0.5;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .summit-mountain-edge-top {
+    clip-path: polygon(0 32px, 18% 0, 36% 22px, 52% 0, 68% 18px, 84% 0, 100% 28px, 100% 100%, 0 100%);
+  }
+
+  .summit-mountain-edge-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), 84% 100%, 68% calc(100% - 18px), 52% 100%, 36% calc(100% - 22px), 18% 100%, 0 calc(100% - 32px));
+  }
+
+  .summit-service-card {
+    @apply relative flex flex-col border-b-2 border-transparent bg-primary px-5 py-6 transition-all duration-300;
+    @apply hover:border-secondary hover:bg-primary-600;
+  }
+
+  .summit-quote-mark {
+    @apply font-serif text-6xl sm:text-7xl leading-none text-secondary/40;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

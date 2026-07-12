@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { CTA } from '@/components/ui/CTA'
+import Link from 'next/link'
 import { Phone } from 'lucide-react'
 import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/siteConfig'
 
@@ -33,8 +33,8 @@ export function Hero() {
   }, [])
 
   return (
-    <section className="relative text-white min-h-screen flex items-center overflow-hidden">
-      <div className="absolute inset-0 w-full h-full z-0" aria-hidden="true">
+    <section className="relative flex min-h-screen items-center overflow-hidden text-white">
+      <div className="absolute inset-0 z-0 h-full w-full" aria-hidden="true">
         <video
           ref={videoRef}
           autoPlay
@@ -42,64 +42,71 @@ export function Hero() {
           muted
           playsInline
           preload="metadata"
-          className="absolute top-0 left-0 w-full h-full object-cover"
-          style={{ 
+          className="absolute left-0 top-0 h-full w-full object-cover"
+          style={{
             width: '100%',
             height: '100%',
-            objectFit: 'cover'
+            objectFit: 'cover',
           }}
         >
           <source src="/videos/0424.mp4" type="video/mp4" />
         </video>
-        
-        {/* Overlay mais claro para vídeo aparecer */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/50 via-primary/40 to-primary/50 z-10" />
+
+        {/* Dramatic summit overlay — dark base rising to lighter center */}
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-primary/75 to-black/55" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/60 via-transparent to-black/40" />
+        {/* Subtle peak silhouette at bottom */}
+        <div
+          className="absolute bottom-0 left-0 right-0 z-10 h-32 bg-gradient-to-t from-primary to-transparent opacity-90"
+          style={{
+            clipPath: 'polygon(0 100%, 0 40%, 20% 70%, 38% 30%, 55% 65%, 72% 20%, 88% 55%, 100% 25%, 100% 100%)',
+          }}
+        />
       </div>
 
-      {/* Content */}
-      <div className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 lg:py-32 w-full flex items-center justify-center min-h-screen">
-        <div className="max-w-3xl text-center w-full">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 text-balance drop-shadow-lg">
+      <div className="relative z-20 mx-auto flex min-h-screen w-full max-w-7xl items-center px-4 py-28 sm:px-6 lg:px-8 lg:py-32">
+        <div className="w-full max-w-3xl lg:max-w-4xl">
+          <div className="mb-6 flex items-center gap-4">
+            <span className="summit-section-label text-secondary">Denver · Colorado</span>
+            <span className="h-px flex-1 max-w-[120px] bg-secondary/60" aria-hidden />
+          </div>
+
+          <h1 className="mb-6 text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-white drop-shadow-2xl sm:text-5xl lg:text-[3.75rem]">
+            <span className="block text-secondary">Elevate</span>
             Denver Hardwood, LVP &amp; Floor Refinishing
           </h1>
-          <p className="text-xl sm:text-2xl mb-8 text-white/95 drop-shadow-md">
+
+          <p className="mb-10 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
             Installation, sanding, and refinishing for homeowners and investors across the Denver metro
             and Front Range. Free estimates and clear timelines.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <CTA href="/free-estimate" variant="primary" className="text-lg px-8 py-4">
+
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <Link href="/free-estimate" className="summit-hero-cta text-lg">
               Get Free Estimate
-            </CTA>
-            <a
-              href={SITE_PHONE_TEL}
-              className="cta-button-secondary text-lg px-8 py-4 flex items-center justify-center gap-2"
-            >
+            </Link>
+            <a href={SITE_PHONE_TEL} className="summit-hero-cta-outline text-lg">
               <Phone className="h-5 w-5" />
               Call {SITE_PHONE_DISPLAY}
             </a>
           </div>
-          <div className="mt-8 flex flex-col items-center justify-center gap-4 text-sm">
-            {/* Google Reviews Badge */}
-            <div className="inline-block bg-white/15 border border-white/30 rounded-md px-4 py-2 backdrop-blur-sm">
-              <div className="text-secondary text-base font-semibold mb-1 text-center tracking-wider">
-                ★★★★★ Google Reviews
-              </div>
-              <div className="text-white/95 text-xs font-semibold text-center uppercase tracking-wide">
+
+          <div className="mt-12 flex flex-col gap-5 border-t border-white/15 pt-8 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div className="text-secondary text-sm font-bold tracking-[0.15em]">★★★★★ GOOGLE REVIEWS</div>
+              <div className="mt-1 text-xs font-medium uppercase tracking-widest text-white/70">
                 Hardwood Flooring Specialists
               </div>
             </div>
-            
-            {/* Other Tags */}
-            <div className="flex flex-wrap gap-2 justify-center">
-              <span className="inline-block bg-white/15 border border-white/30 rounded-md px-3 py-1 text-xs font-semibold text-white/95 uppercase tracking-wide backdrop-blur-sm">
-                Licensed & Insured
-              </span>
-              <span className="inline-block bg-white/15 border border-white/30 rounded-md px-3 py-1 text-xs font-semibold text-white/95 uppercase tracking-wide backdrop-blur-sm">
-                Premium Materials
-              </span>
-              <span className="inline-block bg-white/15 border border-white/30 rounded-md px-3 py-1 text-xs font-semibold text-white/95 uppercase tracking-wide backdrop-blur-sm">
-                Local Company
-              </span>
+            <div className="flex flex-wrap gap-2">
+              {['Licensed & Insured', 'Premium Materials', 'Local Company'].map((tag) => (
+                <span
+                  key={tag}
+                  className="border border-white/20 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/80 backdrop-blur-sm"
+                >
+                  {tag}
+                </span>
+              ))}
             </div>
           </div>
         </div>
