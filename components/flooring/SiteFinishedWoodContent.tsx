@@ -1,16 +1,20 @@
-import type { ReactNode } from 'react'
 import Link from 'next/link'
-import {
-  CheckCircle2,
-  Gem,
-  Layers,
-  Link2,
-  Palette,
-  Sparkles,
-} from 'lucide-react'
+import { Gem, Layers, Link2, Palette, Sparkles } from 'lucide-react'
 import { CTA } from '@/components/ui/CTA'
-import { PremiumHeroGlassPanel, PremiumHeroSection } from '@/components/marketing/PremiumHeroSection'
 import { ServiceFAQAccordion } from '@/components/marketing/ServiceFAQAccordion'
+import {
+  ImAngularCard,
+  ImCheckList,
+  ImFinalCtaBand,
+  ImHeading,
+  ImHeroActions,
+  ImIconBadge,
+  ImMidCtaBand,
+  ImProcessSteps,
+  ImReveal,
+  ImSection,
+  InternalPageHero,
+} from '@/components/marketing/InternalMarketingUI'
 import {
   siteFinishedFaqs,
   siteFinishedFinalCta,
@@ -30,27 +34,6 @@ import { WoodSpeciesSelector } from '@/components/site-finished/WoodSpeciesSelec
 
 import { SITE_PHONE_TEL } from '@/lib/siteConfig'
 
-const TEL_HREF = SITE_PHONE_TEL
-
-function SectionShell({
-  children,
-  className,
-  delayMs = 0,
-}: {
-  children: ReactNode
-  className?: string
-  delayMs?: number
-}) {
-  return (
-    <div
-      className={['sf-reveal', className].filter(Boolean).join(' ')}
-      style={{ animationDelay: `${delayMs}ms` }}
-    >
-      {children}
-    </div>
-  )
-}
-
 const whyIcons = [Palette, Layers, Sparkles, Link2, Gem]
 
 export function SiteFinishedWoodContent() {
@@ -58,162 +41,97 @@ export function SiteFinishedWoodContent() {
 
   return (
     <>
-      {/* Hero — layout shared via PremiumHeroSection across flooring + services */}
-      <PremiumHeroSection
+      <InternalPageHero
         imageSrc="/assets/project2.jpg"
         imageAlt="Continuous hardwood flooring in a modern home"
+        kicker="Site-Finished Wood"
+        headline={h.headline}
       >
-        <PremiumHeroGlassPanel className="max-w-2xl">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-secondary-800">
-            Summit Flooring
+        <p className="text-xl font-medium text-primary">{h.subheadline}</p>
+        <p>{h.supporting}</p>
+        <ImHeroActions
+          primaryLabel={h.primaryCta}
+          secondaryLabel={h.secondaryCta}
+          secondaryHref={SITE_PHONE_TEL}
+        />
+      </InternalPageHero>
+
+      <ImSection>
+        <ImHeading label="Overview" title={siteFinishedIntro.title} />
+        <ImReveal className="mt-8 max-w-3xl space-y-4 text-lg leading-relaxed text-text-light">
+          {siteFinishedIntro.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </ImReveal>
+      </ImSection>
+
+      <ImSection tone="warm">
+        <ImHeading label="Benefits" title={siteFinishedWhyChoose.title} intro={siteFinishedWhyChoose.hook} />
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {siteFinishedWhyChoose.bullets.map((line, i) => {
+            const Icon = whyIcons[i] ?? Sparkles
+            return (
+              <ImAngularCard key={line} delayMs={50 + i * 40}>
+                <ImIconBadge>
+                  <Icon className="h-5 w-5" aria-hidden />
+                </ImIconBadge>
+                <p className="font-semibold leading-snug text-primary">{line}</p>
+              </ImAngularCard>
+            )
+          })}
+        </div>
+        <ImReveal className="mx-auto mt-12 max-w-3xl border-l-2 border-secondary pl-5">
+          <p className="text-base font-medium leading-relaxed text-primary sm:text-lg">
+            {siteFinishedWhyChoose.closing}
           </p>
-          <h1 className="text-4xl font-bold text-primary sm:text-5xl lg:text-6xl">{h.headline}</h1>
-          <p className="mt-4 text-xl font-semibold leading-snug text-primary sm:text-2xl">{h.subheadline}</p>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-gray-700 sm:text-lg">{h.supporting}</p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-            <CTA href="/free-estimate" variant="primary" className="px-8 py-4 text-lg shadow-lg">
-              {h.primaryCta}
-            </CTA>
-            <a href={TEL_HREF} className="cta-button-secondary px-8 py-4 text-lg shadow-lg text-center">
-              {h.secondaryCta}
-            </a>
-          </div>
-        </PremiumHeroGlassPanel>
-      </PremiumHeroSection>
+        </ImReveal>
+      </ImSection>
 
-      {/* Intro */}
-      <section className="border-t border-gray-100 bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <SectionShell>
-            <h2 className="text-3xl font-bold text-primary sm:text-4xl">{siteFinishedIntro.title}</h2>
-            <div className="mt-6 space-y-4 text-lg leading-relaxed text-gray-600">
-              {siteFinishedIntro.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-          </SectionShell>
-        </div>
-      </section>
+      <ImSection>
+        <ImHeading label="Custom-built" title={siteFinishedTransformation.title} />
+        <ImReveal className="mt-8 max-w-3xl text-lg leading-relaxed text-text-light">
+          <p>{siteFinishedTransformation.body}</p>
+        </ImReveal>
+        <ImReveal className="mt-8">
+          <CTA href="/free-estimate" variant="primary" className="px-8 py-3 text-base">
+            Request Free Consultation
+          </CTA>
+        </ImReveal>
+      </ImSection>
 
-      {/* Why choose */}
-      <section className="bg-gray-50 py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionShell className="mx-auto max-w-3xl text-center sm:text-left">
-            <h2 className="text-3xl font-bold text-primary sm:text-4xl">{siteFinishedWhyChoose.title}</h2>
-            <p className="mt-4 text-lg font-medium text-primary-800/90">{siteFinishedWhyChoose.hook}</p>
-          </SectionShell>
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {siteFinishedWhyChoose.bullets.map((line, i) => {
-              const Icon = whyIcons[i] ?? CheckCircle2
-              return (
-                <SectionShell
-                  key={line}
-                  delayMs={60 + i * 45}
-                  className="rounded-2xl border border-gray-200/90 bg-white p-6 shadow-sm ring-1 ring-black/[0.03]"
-                >
-                  <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary-100 text-primary-600">
-                    <Icon className="h-5 w-5" aria-hidden />
-                  </div>
-                  <p className="font-medium leading-snug text-gray-800">{line}</p>
-                </SectionShell>
-              )
-            })}
-          </div>
-          <SectionShell className="mx-auto mt-10 max-w-3xl text-center sm:text-left">
-            <p className="text-lg font-medium text-gray-800">{siteFinishedWhyChoose.closing}</p>
-          </SectionShell>
-        </div>
-      </section>
+      <ImMidCtaBand
+        title={siteFinishedMidCta.title}
+        body={siteFinishedMidCta.body}
+        items={siteFinishedMidCta.options}
+        ctaLabel={siteFinishedMidCta.cta}
+        note={siteFinishedMidCta.note}
+      />
 
-      {/* Transformation */}
-      <section className="border-t border-gray-100 bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center sm:text-left">
-          <SectionShell>
-            <h2 className="text-3xl font-bold text-primary sm:text-4xl">{siteFinishedTransformation.title}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-gray-600">{siteFinishedTransformation.body}</p>
-            <div className="mt-8">
-              <CTA href="/free-estimate" variant="primary" className="px-8 py-3 text-base">
-                Request Free Consultation
-              </CTA>
-            </div>
-          </SectionShell>
-        </div>
-      </section>
+      <ImSection tone="warm">
+        <ImHeading label="Process" title={siteFinishedProcess.title} />
+        <ImProcessSteps steps={siteFinishedProcess.steps} />
+        <ImReveal className="mx-auto mt-10 max-w-3xl text-center">
+          <p className="text-lg leading-relaxed text-text-light">{siteFinishedProcess.support}</p>
+        </ImReveal>
+      </ImSection>
 
-      {/* Mid CTA */}
-      <section className="bg-primary py-14 text-white lg:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
-          <SectionShell>
-            <h2 className="text-3xl font-bold sm:text-4xl">{siteFinishedMidCta.title}</h2>
-            <p className="mt-4 text-lg text-primary-100">{siteFinishedMidCta.body}</p>
-            <ul className="mx-auto mt-6 flex max-w-md flex-col gap-2 text-left text-base text-primary-100 sm:mx-auto">
-              {siteFinishedMidCta.options.map((opt) => (
-                <li key={opt} className="flex items-center gap-2">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-secondary" aria-hidden />
-                  {opt}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8">
-              <CTA
-                href="/free-estimate"
-                variant="primary"
-                className="px-10 py-4 text-lg font-semibold shadow-lg"
-              >
-                {siteFinishedMidCta.cta}
-              </CTA>
-            </div>
-            <p className="mt-4 text-sm text-primary-200/95">{siteFinishedMidCta.note}</p>
-          </SectionShell>
-        </div>
-      </section>
-
-      {/* Process */}
-      <section className="bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionShell className="mx-auto max-w-3xl text-center sm:text-left">
-            <h2 className="text-3xl font-bold text-primary sm:text-4xl">{siteFinishedProcess.title}</h2>
-          </SectionShell>
-          <div className="mx-auto mt-10 max-w-3xl space-y-6">
-            {siteFinishedProcess.steps.map((label, i) => (
-              <SectionShell
-                key={label}
-                delayMs={50 + i * 40}
-                className="flex gap-4 rounded-xl border border-gray-200 bg-gray-50/50 p-5 sm:gap-5 sm:p-6"
-              >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-600 text-lg font-bold text-white shadow">
-                  {i + 1}
-                </div>
-                <p className="pt-2 text-base font-medium leading-snug text-gray-800 sm:text-lg">{label}</p>
-              </SectionShell>
-            ))}
-          </div>
-          <SectionShell className="mx-auto mt-10 max-w-3xl text-center sm:text-left">
-            <p className="text-lg leading-relaxed text-gray-600">{siteFinishedProcess.support}</p>
-          </SectionShell>
-        </div>
-      </section>
-
-      <div className="border-t border-primary-100 bg-gradient-to-r from-primary-50/60 via-white to-secondary/10">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-5 rounded-2xl border border-primary-100 bg-white p-6 shadow-md sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <ImSection>
+        <ImAngularCard className="mx-auto max-w-5xl">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary-600">Next step</p>
-              <h2 className="mt-1 font-sans text-2xl font-bold text-primary sm:text-3xl">Get a free estimate</h2>
-              <p className="mt-2 text-base text-gray-600">
-                Tell us about your site-finished wood project — we&apos;ll review species, stain, and finish options
-                with you in person.
+              <p className="summit-section-label mb-2 text-secondary-800">Next step</p>
+              <h2 className="text-2xl font-bold text-primary sm:text-3xl">Get a free estimate</h2>
+              <p className="mt-3 text-base leading-relaxed text-text-light">
+                Tell us about your site-finished wood project — we&apos;ll review species, stain, and finish
+                options with you in person.
               </p>
             </div>
-            <Link
-              href="/free-estimate"
-              className="cta-button cta-button-sm shrink-0 text-center"
-            >
+            <Link href="/free-estimate" className="cta-button cta-button-sm shrink-0 text-center">
               Get Free Estimate →
             </Link>
           </div>
-        </div>
-      </div>
+        </ImAngularCard>
+      </ImSection>
 
       {/* Interactive species / grades / stain configurator */}
       <div className="border-t border-primary-100">
@@ -247,91 +165,56 @@ export function SiteFinishedWoodContent() {
         </section>
       </div>
 
-      {/* Protective finishes */}
-      <section className="bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionShell className="mx-auto max-w-3xl text-center sm:text-left">
-            <h2 className="text-3xl font-bold text-primary sm:text-4xl">{siteFinishedProtective.title}</h2>
-            <p className="mt-4 text-lg text-gray-600">{siteFinishedProtective.intro}</p>
-          </SectionShell>
-          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <SectionShell
-              delayMs={60}
-              className="rounded-2xl border border-gray-200 bg-gray-50/50 p-8 shadow-sm"
-            >
-              <h3 className="text-xl font-bold text-primary">{siteFinishedProtective.waterBased.title}</h3>
-              <ul className="mt-4 space-y-2 text-gray-700">
-                {siteFinishedProtective.waterBased.bullets.map((b) => (
-                  <li key={b} className="flex gap-2">
-                    <span className="text-primary-600">•</span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-            </SectionShell>
-            <SectionShell
-              delayMs={120}
-              className="rounded-2xl border border-gray-200 bg-gray-50/50 p-8 shadow-sm"
-            >
-              <h3 className="text-xl font-bold text-primary">{siteFinishedProtective.oilBased.title}</h3>
-              <ul className="mt-4 space-y-2 text-gray-700">
-                {siteFinishedProtective.oilBased.bullets.map((b) => (
-                  <li key={b} className="flex gap-2">
-                    <span className="text-primary-600">•</span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-            </SectionShell>
-          </div>
-        </div>
-      </section>
-
-      {/* Trust */}
-      <section className="border-t border-gray-100 bg-gradient-to-b from-gray-50 to-white py-14 lg:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <SectionShell>
-            <h2 className="text-center text-3xl font-bold text-primary sm:text-4xl sm:text-left">
-              {siteFinishedTrust.title}
-            </h2>
-            <ul className="mt-8 space-y-4 rounded-2xl border border-gray-200/90 bg-white p-8 shadow-sm">
-              {siteFinishedTrust.checks.map((line) => (
-                <li key={line} className="flex items-start gap-3 text-gray-800">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary-600" aria-hidden />
-                  <span className="leading-relaxed">{line}</span>
+      <ImSection>
+        <ImHeading label="Protection" title={siteFinishedProtective.title} intro={siteFinishedProtective.intro} />
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <ImAngularCard delayMs={60}>
+            <h3 className="text-xl font-bold text-primary">{siteFinishedProtective.waterBased.title}</h3>
+            <ul className="mt-5 space-y-2 text-sm text-gray-700">
+              {siteFinishedProtective.waterBased.bullets.map((b) => (
+                <li key={b} className="flex gap-2">
+                  <span className="text-secondary">▸</span>
+                  {b}
                 </li>
               ))}
             </ul>
-          </SectionShell>
+          </ImAngularCard>
+          <ImAngularCard delayMs={110}>
+            <h3 className="text-xl font-bold text-primary">{siteFinishedProtective.oilBased.title}</h3>
+            <ul className="mt-5 space-y-2 text-sm text-gray-700">
+              {siteFinishedProtective.oilBased.bullets.map((b) => (
+                <li key={b} className="flex gap-2">
+                  <span className="text-secondary">▸</span>
+                  {b}
+                </li>
+              ))}
+            </ul>
+          </ImAngularCard>
         </div>
-      </section>
+      </ImSection>
 
-      {/* Final CTA */}
-      <section className="bg-primary py-14 text-white lg:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
-          <SectionShell>
-            <h2 className="text-3xl font-bold text-secondary sm:text-4xl">{siteFinishedFinalCta.headline}</h2>
-            <p className="mt-4 text-lg text-primary-100">{siteFinishedFinalCta.body}</p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <CTA href="/free-estimate" variant="primary" className="px-8 py-4 text-lg font-semibold">
-                {siteFinishedFinalCta.primaryCta}
-              </CTA>
-              <a href={TEL_HREF} className="cta-button-secondary px-8 py-4 text-lg font-semibold">
-                {siteFinishedFinalCta.secondaryCta}
-              </a>
-            </div>
-            <p className="mt-8 text-sm leading-relaxed text-primary-200/95">{siteFinishedFinalCta.location}</p>
-          </SectionShell>
-        </div>
-      </section>
+      <ImSection tone="warm">
+        <ImHeading title={siteFinishedTrust.title} />
+        <ImReveal className="mt-8 max-w-3xl border border-primary/10 bg-white p-8">
+          <ImCheckList items={siteFinishedTrust.checks} />
+        </ImReveal>
+      </ImSection>
 
-      {/* FAQs */}
-      <section className="border-t border-gray-100 bg-gray-50 py-14 lg:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-8 text-3xl font-bold text-primary sm:text-4xl">Frequently Asked Questions</h2>
+      <ImFinalCtaBand
+        headline={siteFinishedFinalCta.headline}
+        body={siteFinishedFinalCta.body}
+        primaryLabel={siteFinishedFinalCta.primaryCta}
+        secondaryLabel={siteFinishedFinalCta.secondaryCta}
+        secondaryHref={SITE_PHONE_TEL}
+        footnote={siteFinishedFinalCta.location}
+      />
+
+      <ImSection tone="warm">
+        <ImHeading title="Frequently Asked Questions" />
+        <div className="mx-auto mt-8 max-w-3xl sm:mx-0">
           <ServiceFAQAccordion faqs={siteFinishedFaqs} />
         </div>
-      </section>
+      </ImSection>
     </>
   )
 }

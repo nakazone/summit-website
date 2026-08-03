@@ -264,7 +264,7 @@ export function ImMidCtaBand({
   body,
 }: {
   title: string
-  items: string[]
+  items?: string[]
   ctaLabel: string
   note?: string
   body?: string
@@ -275,10 +275,14 @@ export function ImMidCtaBand({
         className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-secondary/15 summit-mountain-edge-bottom"
         aria-hidden
       />
-      <ImHeading label="Next step" title={title} light className="mx-auto text-center sm:mx-0 sm:text-left" />
-      <ImReveal className="mx-auto mt-8 max-w-lg sm:mx-0">
+      <ImHeading label="Next step" title={title} light className="mx-auto text-center" />
+      <ImReveal className="mx-auto mt-8 max-w-lg text-center">
         {body ? <p className="mb-5 text-base text-white/70">{body}</p> : null}
-        <ImCheckList items={items} light />
+        {items && items.length > 0 ? (
+          <div className="mx-auto max-w-md text-left">
+            <ImCheckList items={items} light />
+          </div>
+        ) : null}
         <div className="mt-9">
           <CTA href="/free-estimate" variant="primary" className="px-10 py-4 text-lg">
             {ctaLabel}
