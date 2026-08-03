@@ -27,7 +27,7 @@ export function ImReveal({
 const angularClip =
   'polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))'
 
-/** Full-bleed hero — editorial, white type on photo (no frosted card). */
+/** Full-bleed hero — photo background with Summit glass copy panel for readable type. */
 export function InternalPageHero({
   imageSrc,
   imageAlt,
@@ -55,11 +55,11 @@ export function InternalPageHero({
           priority={priority}
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-black via-primary/75 to-black/45"
+          className="absolute inset-0 bg-gradient-to-t from-black/85 via-primary/70 to-black/50"
           aria-hidden
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-black/55 via-transparent to-black/30"
           aria-hidden
         />
         <div
@@ -69,13 +69,16 @@ export function InternalPageHero({
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl lg:max-w-3xl">
-          <p className="summit-section-label mb-4 text-secondary">{kicker}</p>
-          <h1 className="text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-white drop-shadow-lg sm:text-5xl lg:text-[3.5rem]">
+        <div
+          className="max-w-2xl border border-white/25 bg-white/92 px-6 py-8 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.55)] backdrop-blur-md sm:px-9 sm:py-10 lg:max-w-3xl"
+          style={{ clipPath: angularClip }}
+        >
+          <p className="summit-section-label mb-4 text-secondary-800">{kicker}</p>
+          <h1 className="text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-primary sm:text-5xl lg:text-[3.25rem]">
             {headline}
           </h1>
-          <div className="summit-accent-line mt-5 bg-secondary" />
-          <div className="mt-6 space-y-3 text-base leading-relaxed text-white/85 sm:text-lg">
+          <div className="summit-accent-line mt-5" />
+          <div className="mt-6 space-y-3 text-base leading-relaxed text-gray-700 sm:text-lg">
             {children}
           </div>
         </div>
@@ -100,7 +103,7 @@ export function ImHeroActions({
       <CTA href={primaryHref} variant="primary" className="px-8 py-4 text-lg">
         {primaryLabel}
       </CTA>
-      <a href={secondaryHref} className="cta-button-outline-dark px-8 py-4 text-center text-lg">
+      <a href={secondaryHref} className="cta-button-secondary px-8 py-4 text-center text-lg">
         {secondaryLabel}
       </a>
     </div>

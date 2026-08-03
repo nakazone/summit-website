@@ -44,7 +44,7 @@ export function LuxuryVinylContent() {
         kicker="Luxury Vinyl"
         headline={h.headline}
       >
-        <p className="text-xl font-medium text-white/95">{h.subheadline}</p>
+        <p className="text-xl font-medium text-primary">{h.subheadline}</p>
         <p>{h.supporting}</p>
         <ImHeroActions
           primaryLabel={h.primaryCta}

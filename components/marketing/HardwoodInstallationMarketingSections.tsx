@@ -46,9 +46,9 @@ export function HardwoodInstallationMarketingSections() {
         kicker={h.kicker}
         headline={h.headline}
       >
-        <p className="text-xl font-medium text-white/95">{h.subheadline}</p>
+        <p className="text-xl font-medium text-primary">{h.subheadline}</p>
         <p>{h.supporting}</p>
-        <p className="text-white/70">{h.tertiary}</p>
+        <p className="text-gray-600">{h.tertiary}</p>
         <ImHeroActions
           primaryLabel="Get Free Estimate"
           secondaryLabel="Speak With a Specialist"
