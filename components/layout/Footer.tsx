@@ -3,10 +3,11 @@ import Image from 'next/image'
 import { Instagram, Facebook, MapPin } from 'lucide-react'
 import { menuServices } from '@/data/menuServices'
 import {
-  BUSINESS_ADDRESS,
+  SERVICE_AREA_SHORT,
+  SITE_EMAIL,
+  SITE_EMAIL_MAILTO,
   SITE_PHONE_DISPLAY,
   SITE_PHONE_TEL,
-  getBusinessAddressCityStateZip,
   getGoogleMapsBusinessSearchUrl,
 } from '@/lib/siteConfig'
 
@@ -123,9 +124,7 @@ export function Footer() {
                   Address
                 </strong>
                 <address className="not-italic text-white/65">
-                  {BUSINESS_ADDRESS.streetAddress}
-                  <br />
-                  {getBusinessAddressCityStateZip()}
+                  {SERVICE_AREA_SHORT}
                 </address>
                 <a
                   href={getGoogleMapsBusinessSearchUrl()}
@@ -133,7 +132,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="mt-1 inline-block text-xs font-semibold text-secondary hover:underline"
                 >
-                  Open in Google Maps
+                  View Denver metro on Google Maps
                 </a>
               </div>
               <div>
@@ -144,8 +143,8 @@ export function Footer() {
               </div>
               <div>
                 <strong className="mb-1 block text-white">Email:</strong>
-                <a href="mailto:contact@summit-flooring.com" className="text-secondary hover:underline">
-                  contact@summit-flooring.com
+                <a href={SITE_EMAIL_MAILTO} className="text-secondary hover:underline">
+                  {SITE_EMAIL}
                 </a>
               </div>
               <div>

@@ -27,7 +27,9 @@ import {
   preFinishedWhyChoose,
 } from '@/data/preFinishedWoodFlooringPage'
 
-const TEL_HREF = 'tel:+17207519813'
+import { SITE_PHONE_TEL } from '@/lib/siteConfig'
+
+const TEL_HREF = SITE_PHONE_TEL
 
 function SectionShell({
   children,

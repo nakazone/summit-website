@@ -223,7 +223,7 @@ function missingPlaceIdHelpMessage(): string {
   }
 
   if (candidates.length === 0) {
-    return 'No server-side place is configured. The site tries to find Summit Flooring by phone (NEXT_PUBLIC_PHONE_NUMBER, default 720-751-9813) and by Places Text Search near Denver; if that still fails, set GOOGLE_PLACE_ID to the raw ChIJ… from Google’s Place ID Finder, or paste a Maps share link in GOOGLE_MAPS_BUSINESS_URL. The default “reviews on Google” link in code is a Google Search URL and cannot supply a Place ID.'
+    return 'No server-side place is configured. The site tries to find Summit Flooring by phone (NEXT_PUBLIC_PHONE_NUMBER, default 720-695-9636) and by Places Text Search near Denver; if that still fails, set GOOGLE_PLACE_ID to the raw ChIJ… from Google’s Place ID Finder, or paste a Maps share link in GOOGLE_MAPS_BUSINESS_URL. The default “reviews on Google” link in code is a Google Search URL and cannot supply a Place ID.'
   }
 
   return 'Set GOOGLE_PLACE_ID or NEXT_PUBLIC_GOOGLE_PLACE_ID to the raw ChIJ… value, or use a Google Maps / maps.app.goo.gl share link that contains the place. If lookup by phone or CID failed, confirm the number on your Google Business Profile matches NEXT_PUBLIC_PHONE_NUMBER on the server (see docs/google-places-reviews-setup.md).'
@@ -234,7 +234,7 @@ function sitePhoneDigits10(): string {
   const raw = (process.env.NEXT_PUBLIC_PHONE_NUMBER ?? '').replace(/\D/g, '')
   if (raw.length === 10) return raw
   if (raw.length === 11 && raw.startsWith('1')) return raw.slice(1)
-  return '7207519813'
+  return '7206959636'
 }
 
 function phoneFindPlaceQueries(): string[] {

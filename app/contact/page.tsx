@@ -3,10 +3,11 @@ import { generateMetadata as generateSEOMetadata } from '@/lib/seo'
 import { Phone, Mail, MapPin, Clock, Instagram, Facebook } from 'lucide-react'
 import { EstimateForm } from '@/components/forms/EstimateForm'
 import {
-  BUSINESS_ADDRESS,
+  SERVICE_AREA_SHORT,
+  SITE_EMAIL,
+  SITE_EMAIL_MAILTO,
   SITE_PHONE_DISPLAY,
   SITE_PHONE_TEL,
-  getBusinessAddressCityStateZip,
   getGoogleMapsBusinessSearchUrl,
 } from '@/lib/siteConfig'
 
@@ -70,8 +71,8 @@ export default function ContactPage() {
                 <li className="flex gap-3">
                   <Mail className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                   <span>
-                    <a href="mailto:contact@summit-flooring.com" className="text-primary font-medium hover:underline">
-                      contact@summit-flooring.com
+                    <a href={SITE_EMAIL_MAILTO} className="text-primary font-medium hover:underline">
+                      {SITE_EMAIL}
                     </a>
                   </span>
                 </li>
@@ -79,16 +80,15 @@ export default function ContactPage() {
                   <MapPin className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                   <span>
                     <span className="text-text-dark font-medium block">
-                      {BUSINESS_ADDRESS.streetAddress}
+                      {SERVICE_AREA_SHORT}
                     </span>
-                    <span className="block">{getBusinessAddressCityStateZip()}</span>
                     <a
                       href={getGoogleMapsBusinessSearchUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sm text-primary font-medium hover:underline mt-1 inline-block"
                     >
-                      Directions in Google Maps
+                      View Denver metro on Google Maps
                     </a>
                   </span>
                 </li>

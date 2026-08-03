@@ -12,6 +12,7 @@ import {
 import { CTA } from '@/components/ui/CTA'
 import Link from 'next/link'
 import { MapPin, Phone, CheckCircle } from 'lucide-react'
+import { SITE_PHONE_DISPLAY, SITE_PHONE_SCHEMA, SITE_PHONE_TEL } from '@/lib/siteConfig'
 
 export const dynamic = 'force-dynamic'
 
@@ -68,7 +69,7 @@ export default async function CityLandingPage({ params }: { params: { city: stri
 
   const localBusinessSchema = generateLocalBusinessSchema({
     name: 'Summit Flooring',
-    telephone: '+1-720-751-9813',
+    telephone: SITE_PHONE_SCHEMA,
     address: {
       '@type': 'PostalAddress',
       addressLocality: city.name,
@@ -107,11 +108,11 @@ export default async function CityLandingPage({ params }: { params: { city: stri
                 Get Free Estimate
               </CTA>
               <a
-                href="tel:+17207519813"
+                href={SITE_PHONE_TEL}
                 className="cta-button-secondary text-lg px-8 py-4 flex items-center justify-center gap-2"
               >
                 <Phone className="h-5 w-5" />
-                Call (720) 751-9813
+                Call {SITE_PHONE_DISPLAY}
               </a>
             </div>
           </div>

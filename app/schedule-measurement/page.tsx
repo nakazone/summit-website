@@ -4,8 +4,7 @@ import { EstimateForm } from '@/components/forms/EstimateForm'
 import { Calendar, Clock, MapPin, CheckCircle } from 'lucide-react'
 import Link from 'next/link'
 import {
-  BUSINESS_ADDRESS,
-  getBusinessAddressCityStateZip,
+  SERVICE_AREA_SHORT,
   getGoogleMapsBusinessSearchUrl,
 } from '@/lib/siteConfig'
 
@@ -89,11 +88,9 @@ export default function ScheduleMeasurementPage() {
                 <div className="flex items-start gap-3">
                   <MapPin className="h-5 w-5 text-primary mt-0.5 shrink-0" aria-hidden />
                   <div>
-                    <h3 className="font-semibold text-primary mb-1">Office</h3>
+                    <h3 className="font-semibold text-primary mb-1">Service area</h3>
                     <p className="text-sm text-text-light">
-                      {BUSINESS_ADDRESS.streetAddress}
-                      <br />
-                      {getBusinessAddressCityStateZip()}
+                      {SERVICE_AREA_SHORT}
                     </p>
                     <a
                       href={getGoogleMapsBusinessSearchUrl()}
@@ -101,11 +98,11 @@ export default function ScheduleMeasurementPage() {
                       rel="noopener noreferrer"
                       className="text-sm font-semibold text-primary hover:underline mt-2 inline-block"
                     >
-                      Open in Google Maps
+                      View Denver metro on Google Maps
                     </a>
-                    <h3 className="font-semibold text-primary mb-1 mt-5">Service areas</h3>
+                    <h3 className="font-semibold text-primary mb-1 mt-5">In-home visits</h3>
                     <p className="text-sm text-text-light">
-                      In-home visits are available across the Denver metro and Front Range. We&apos;ll confirm your ZIP
+                      Available across the Denver metro and Front Range. We&apos;ll confirm your ZIP
                       when we call.
                     </p>
                     <Link href="/service-areas" className="text-sm font-semibold text-primary hover:underline mt-2 inline-block">

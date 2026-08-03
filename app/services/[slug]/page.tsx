@@ -23,6 +23,7 @@ import { ExtendExistingHardwoodMarketingSections } from '@/components/marketing/
 import { ScreenAndCoatMarketingSections } from '@/components/marketing/ScreenAndCoatMarketingSections'
 import { SelfLevelingMarketingSections } from '@/components/marketing/SelfLevelingMarketingSections'
 import { CustomStairsMarketingSections } from '@/components/marketing/CustomStairsMarketingSections'
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/siteConfig'
 import { hardwoodFinalCta, hardwoodHero } from '@/data/hardwoodInstallationMarketing'
 import {
   extendExistingHardwoodFaqs,
@@ -344,7 +345,7 @@ export default async function ServicePage({ params }: { params: { slug: string }
                       Get Free Estimate
                     </CTA>
                     <a
-                      href="tel:+17207519813"
+                      href={SITE_PHONE_TEL}
                       className="cta-button-secondary flex items-center justify-center gap-2 px-8 py-4 text-lg shadow-lg"
                     >
                       Speak With a Specialist
@@ -377,10 +378,10 @@ export default async function ServicePage({ params }: { params: { slug: string }
                       Get Free Estimate
                     </CTA>
                     <a
-                      href="tel:+17207519813"
+                      href={SITE_PHONE_TEL}
                       className="cta-button-secondary flex items-center justify-center gap-2 px-8 py-4 text-lg shadow-lg"
                     >
-                      Call (720) 751-9813
+                      Call {SITE_PHONE_DISPLAY}
                     </a>
                   </div>
                 </>

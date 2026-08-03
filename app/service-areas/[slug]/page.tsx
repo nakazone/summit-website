@@ -19,7 +19,9 @@ import {
 import { CTA } from '@/components/ui/CTA'
 import { MapPin, ArrowLeft, CheckCircle2 } from 'lucide-react'
 
-const SCHEMA_PHONE = '+1-720-751-9813'
+import { SITE_PHONE_SCHEMA } from '@/lib/siteConfig'
+
+const SCHEMA_PHONE = SITE_PHONE_SCHEMA
 
 export async function generateStaticParams() {
   const fromPins = getServiceAreaStaticSlugs()

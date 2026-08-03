@@ -19,25 +19,37 @@ export function getSiteUrl(): string {
 
 /** Display string; override with NEXT_PUBLIC_PHONE_DISPLAY in production. */
 export const SITE_PHONE_DISPLAY =
-  process.env.NEXT_PUBLIC_PHONE_DISPLAY?.trim() || '(720) 751-9813'
+  process.env.NEXT_PUBLIC_PHONE_DISPLAY?.trim() || '(720) 695-9636'
 
 /** Click-to-call href; use NEXT_PUBLIC_PHONE_TEL or derive from NEXT_PUBLIC_PHONE_NUMBER. */
 export const SITE_PHONE_TEL =
   process.env.NEXT_PUBLIC_PHONE_TEL?.trim() ||
   (process.env.NEXT_PUBLIC_PHONE_NUMBER?.trim()
     ? `tel:${process.env.NEXT_PUBLIC_PHONE_NUMBER.replace(/\s/g, '')}`
-    : 'tel:+17207519813')
+    : 'tel:+17206959636')
 /** ITU-T E.123 style for JSON-LD */
-export const SITE_PHONE_SCHEMA = '+1-720-751-9813'
+export const SITE_PHONE_SCHEMA = '+1-720-695-9636'
 
-/** Primary business mailing / office address (shown in footer, contact, JSON-LD). */
+/** Primary contact email */
+export const SITE_EMAIL =
+  process.env.NEXT_PUBLIC_SITE_EMAIL?.trim() || 'contact@summit-floors.com'
+
+export const SITE_EMAIL_MAILTO = `mailto:${SITE_EMAIL}`
+
+/**
+ * Primary business mailing / office address (JSON-LD / Maps).
+ * Public UI prefers {@link SERVICE_AREA_SHORT} for how customers find you.
+ */
 export const BUSINESS_ADDRESS = {
-  streetAddress: process.env.NEXT_PUBLIC_BUSINESS_STREET?.trim() || '7900 E Union Ave',
+  streetAddress: process.env.NEXT_PUBLIC_BUSINESS_STREET?.trim() || 'Denver Metro',
   addressLocality: 'Denver',
   addressRegion: 'CO',
-  postalCode: process.env.NEXT_PUBLIC_BUSINESS_POSTAL_CODE?.trim() || '80237',
+  postalCode: process.env.NEXT_PUBLIC_BUSINESS_POSTAL_CODE?.trim() || '80202',
   addressCountry: 'US' as const,
 }
+
+/** Shown in footer, contact, estimate forms — service territory, not a doorstep address. */
+export const SERVICE_AREA_SHORT = 'Serving up to 40 miles from Denver, CO'
 
 /** City, state, ZIP — second line of a typical US address block */
 export function getBusinessAddressCityStateZip(): string {
@@ -51,7 +63,7 @@ export function getBusinessAddressSingleLine(): string {
 
 /** Google Maps search URL for directions / “open in maps” */
 export function getGoogleMapsBusinessSearchUrl(): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(getBusinessAddressSingleLine())}`
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Denver, CO')}`
 }
 
 function readBusinessCoord(raw: string | undefined, fallback: number): number {
@@ -61,17 +73,17 @@ function readBusinessCoord(raw: string | undefined, fallback: number): number {
   return Number.isFinite(n) ? n : fallback
 }
 
-/** Approximate coordinates for office (7900 E Union Ave area); override with NEXT_PUBLIC_BUSINESS_LAT / LNG */
+/** Approximate coordinates for Denver metro; override with NEXT_PUBLIC_BUSINESS_LAT / LNG */
 export const BUSINESS_GEO = {
-  latitude: readBusinessCoord(process.env.NEXT_PUBLIC_BUSINESS_LAT, 39.6295),
-  longitude: readBusinessCoord(process.env.NEXT_PUBLIC_BUSINESS_LNG, -104.9025),
+  latitude: readBusinessCoord(process.env.NEXT_PUBLIC_BUSINESS_LAT, 39.7392),
+  longitude: readBusinessCoord(process.env.NEXT_PUBLIC_BUSINESS_LNG, -104.9903),
 }
 
 /** ~40 miles in meters (schema.org geoRadius) */
 export const SERVICE_RADIUS_METERS = 64374
 
 export const SERVICE_AREA_DESCRIPTION =
-  'Denver, Colorado and surrounding communities within approximately 40 miles, including Aurora, Lakewood, Boulder, Westminster, Thornton, Arvada, Centennial, Highlands Ranch, Parker, Castle Rock, and the greater Front Range metro.'
+  'Serving homes and projects within approximately 40 miles of Denver, Colorado, including Aurora, Lakewood, Boulder, Westminster, Thornton, Arvada, Centennial, Highlands Ranch, Parker, Castle Rock, and the greater Front Range metro.'
 
 /** Typical business hours (adjust to match your real schedule) */
 export const OPENING_HOURS_SPEC = [

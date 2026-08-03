@@ -4,10 +4,9 @@ import { EstimateForm } from '@/components/forms/EstimateForm'
 import { CheckCircle, Phone, Clock, Shield, Star, MapPin } from 'lucide-react'
 import { generateMetadata as generateSEOMetadata } from '@/lib/seo'
 import {
-  BUSINESS_ADDRESS,
+  SERVICE_AREA_SHORT,
   SITE_PHONE_DISPLAY,
   SITE_PHONE_TEL,
-  getBusinessAddressCityStateZip,
   getGoogleMapsBusinessSearchUrl,
 } from '@/lib/siteConfig'
 import { buildFloorCustomizerPrefill } from '@/lib/floorCustomizerUrl'
@@ -106,11 +105,9 @@ export default function FreeEstimatePage({
                 <div className="flex items-start gap-3 mb-4">
                   <MapPin className="h-6 w-6 text-primary-600 shrink-0 mt-0.5" aria-hidden />
                   <div>
-                    <h3 className="text-lg font-bold text-primary mb-1">Office</h3>
+                    <h3 className="text-lg font-bold text-primary mb-1">Service area</h3>
                     <p className="text-sm text-gray-700">
-                      {BUSINESS_ADDRESS.streetAddress}
-                      <br />
-                      {getBusinessAddressCityStateZip()}
+                      {SERVICE_AREA_SHORT}
                     </p>
                     <a
                       href={getGoogleMapsBusinessSearchUrl()}
@@ -118,7 +115,7 @@ export default function FreeEstimatePage({
                       rel="noopener noreferrer"
                       className="text-sm font-semibold text-primary hover:underline mt-2 inline-block"
                     >
-                      Open in Google Maps
+                      View Denver metro on Google Maps
                     </a>
                   </div>
                 </div>

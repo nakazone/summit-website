@@ -2,8 +2,7 @@ import { MapPin } from 'lucide-react'
 import { ContactGallery } from '@/components/marketing/ContactGallery'
 import { EstimateForm } from '@/components/forms/EstimateForm'
 import {
-  BUSINESS_ADDRESS,
-  getBusinessAddressCityStateZip,
+  SERVICE_AREA_SHORT,
   getGoogleMapsBusinessSearchUrl,
 } from '@/lib/siteConfig'
 
@@ -44,15 +43,14 @@ export function ContactSection() {
                 <span className="inline-flex max-w-sm items-start gap-2 text-left">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden />
                   <span>
-                    <span className="block font-semibold text-text-dark">{BUSINESS_ADDRESS.streetAddress}</span>
-                    <span className="block">{getBusinessAddressCityStateZip()}</span>
+                    <span className="block font-semibold text-text-dark">{SERVICE_AREA_SHORT}</span>
                     <a
                       href={getGoogleMapsBusinessSearchUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-0.5 inline-block font-medium text-primary hover:underline"
                     >
-                      Open in Google Maps
+                      View Denver metro on Google Maps
                     </a>
                   </span>
                 </span>

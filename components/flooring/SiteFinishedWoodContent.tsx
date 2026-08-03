@@ -28,7 +28,9 @@ import { StainColorsGallery } from '@/components/site-finished/StainColorsGaller
 import { WoodGradesSection } from '@/components/site-finished/WoodGradesSection'
 import { WoodSpeciesSelector } from '@/components/site-finished/WoodSpeciesSelector'
 
-const TEL_HREF = 'tel:+17207519813'
+import { SITE_PHONE_TEL } from '@/lib/siteConfig'
+
+const TEL_HREF = SITE_PHONE_TEL
 
 function SectionShell({
   children,

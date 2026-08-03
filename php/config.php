@@ -21,9 +21,9 @@ if ($isLocalhost) {
 }
 
 // Telefone e email
-define('PHONE', '(720) 751-9813');
-define('PHONE_RAW', '+17207519813');
-define('EMAIL', 'contact@summit-flooring.com');
+define('PHONE', '(720) 695-9636');
+define('PHONE_RAW', '+17206959636');
+define('EMAIL', 'contact@summit-floors.com');
 
 // Helpers
 function base_url($path = '') {
