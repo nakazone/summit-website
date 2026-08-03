@@ -1,6 +1,6 @@
 # Summit Flooring Website
 
-Professional flooring contractor website for **Summit Flooring** — Denver metro hardwood, LVP, laminate installation, refinishing, and repair. Built with Next.js 14, TypeScript, and Tailwind CSS.
+Professional flooring contractor website for **Summit Flooring** ï¿½ Denver metro hardwood, LVP, laminate installation, refinishing, and repair. Built with Next.js 14, TypeScript, and Tailwind CSS.
 
 ## Quick start
 
@@ -15,10 +15,10 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Copy `.env.example` to `.env.local` and set:
 
-- `NEXT_PUBLIC_SITE_URL` — production URL (e.g. `https://summitflooring.com`)
-- `NEXT_PUBLIC_PHONE_DISPLAY` / `NEXT_PUBLIC_PHONE_NUMBER` — business phone
-- `BUSINESS_EMAIL` / `RESEND_API_KEY` — estimate & contact form delivery
-- `NEXT_PUBLIC_GOOGLE_BUSINESS_PROFILE_URL` — Google reviews link
+- `NEXT_PUBLIC_SITE_URL` ï¿½ production URL (e.g. `https://summitflooring.com`)
+- `NEXT_PUBLIC_PHONE_DISPLAY` / `NEXT_PUBLIC_PHONE_NUMBER` ï¿½ business phone
+- `BUSINESS_EMAIL` / `RESEND_API_KEY` ï¿½ estimate & contact form delivery
+- `NEXT_PUBLIC_GOOGLE_BUSINESS_PROFILE_URL` ï¿½ Google reviews link
 
 See `.env.example` for the full list.
 
