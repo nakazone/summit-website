@@ -1,6 +1,5 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
 import Image from 'next/image'
 import { prisma } from '@/lib/prisma'
 import { generateMetadata as generateSEOMetadata } from '@/lib/seo'
@@ -8,7 +7,6 @@ import { JsonLd } from '@/components/JsonLd'
 import { buildFaqPageSchema } from '@/lib/schemas/faqSchema'
 import { getDefaultServicePageFaqs } from '@/lib/schemas/defaultServiceFaqs'
 import { buildDenverServiceSchema } from '@/lib/schemas/serviceSchema'
-import { portfolioCoverImage, portfolioProjects } from '@/data/portfolioProjects'
 import { getServiceBySlug, getAllServiceSlugs } from '@/data/services'
 import { menuServices } from '@/data/menuServices'
 import { ServiceAreasSection } from '@/components/ServiceAreasSection'
@@ -232,8 +230,6 @@ export default async function ServicePage({ params }: { params: { slug: string }
   const benefits = JSON.parse(service.benefits || '[]')
   const process = JSON.parse(service.process || '[]')
   const faqs = JSON.parse(service.faqs || '[]')
-
-  const serviceProjects = portfolioProjects.filter((p) => p.serviceType === service.name)
 
   const { hero: heroDescription, extended: extendedDescription } = splitServiceDescription(service.description)
   const hasBelowFold = extendedDescription.length > 0
@@ -547,59 +543,13 @@ export default async function ServicePage({ params }: { params: { slug: string }
           </ImSection>
         )}
 
-        {/* FAQs Section (above portfolio gallery) — click per item to expand answer */}
+        {/* FAQs Section */}
         {faqsForDisplay.length > 0 && (
           <ImSection tone="warm">
             <ImHeading title={marketingFaqSectionTitle ?? 'Frequently Asked Questions'} />
             <div className="mx-auto mt-8 max-w-3xl sm:mx-0">
               <ServiceFAQAccordion faqs={faqsForDisplay} />
             </div>
-          </ImSection>
-        )}
-
-        {/* Portfolio projects for this service */}
-        {serviceProjects.length > 0 && (
-          <ImSection>
-            <ImHeading
-              label="Projects"
-              title={`Our work in ${service.name}`}
-              intro="Sample projects for this service. Request an estimate if something similar fits your home."
-            />
-            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {serviceProjects.slice(0, 6).map((project) => (
-                <Link
-                  key={project.id}
-                  href="/free-estimate"
-                  className="group overflow-hidden border border-primary/10 bg-white shadow-md transition-all hover:border-secondary/50 hover:shadow-lg"
-                  style={{
-                    clipPath:
-                      'polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))',
-                  }}
-                >
-                  <div className="relative min-h-[48vh] w-full overflow-hidden bg-bg-light sm:min-h-[320px] lg:min-h-[360px]">
-                    <Image
-                      src={portfolioCoverImage(project)}
-                      alt={project.title}
-                      fill
-                      unoptimized={/\.heic$/i.test(portfolioCoverImage(project))}
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <h3 className="line-clamp-2 font-bold text-primary transition-colors group-hover:text-primary-600">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-text-light">{project.city}</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-            <p className="mt-6">
-              <Link href="/free-estimate" className="font-medium text-primary hover:underline">
-                Request a free estimate →
-              </Link>
-            </p>
           </ImSection>
         )}
 

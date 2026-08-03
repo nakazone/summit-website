@@ -1,9 +1,7 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import Image from 'next/image'
 import { generateMetadata as generateSEOMetadata } from '@/lib/seo'
-import { portfolioCoverImage, portfolioProjects } from '@/data/portfolioProjects'
 import { FlooringPremiumShell } from '@/components/flooring/FlooringPremiumShell'
 import { LaminateContent } from '@/components/flooring/LaminateContent'
 import { LuxuryVinylContent } from '@/components/flooring/LuxuryVinylContent'
@@ -89,8 +87,6 @@ export default async function FlooringTypePage({
   const page = FLOORING_PAGES[params.slug]
   if (!page) notFound()
 
-  const flooringProjects = portfolioProjects.filter((p) => p.flooringType === page.title)
-
   if (params.slug === 'pre-finished-wood') {
     return (
       <FlooringPremiumShell faqs={preFinishedFaqs} flooringPageTitle={page.title} slug={params.slug}>
@@ -138,50 +134,6 @@ export default async function FlooringTypePage({
           </div>
         </div>
       </section>
-
-      {flooringProjects.length > 0 && (
-        <section className="py-16 lg:py-24 border-t border-gray-100 bg-bg-light">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl sm:text-4xl font-bold text-primary mb-4">
-              Our work in {page.title}
-            </h2>
-            <p className="text-lg text-text-light mb-8">
-              Sample projects featuring {page.title}. View the full portfolio filtered by this flooring type.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {flooringProjects.slice(0, 6).map((project) => (
-                <Link
-                  key={project.id}
-                  href="/free-estimate"
-                  className="group bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 hover:shadow-lg hover:border-primary/10 transition-all"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-bg-light">
-                    <Image
-                      src={portfolioCoverImage(project)}
-                      alt={project.title}
-                      fill
-                      unoptimized={/\.heic$/i.test(portfolioCoverImage(project))}
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <h3 className="font-bold text-primary group-hover:text-primary-600 transition-colors line-clamp-2">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-text-light mt-1">{project.city} · {project.serviceType}</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-            <p className="mt-6">
-              <Link href="/free-estimate" className="text-primary font-medium hover:underline">
-                Request a free estimate →
-              </Link>
-            </p>
-          </div>
-        </section>
-      )}
 
       <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
