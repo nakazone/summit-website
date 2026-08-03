@@ -18,13 +18,14 @@ import { PremiumHeroGlassPanel, PremiumHeroSection } from '@/components/marketin
 import { ServiceFAQAccordion } from '@/components/marketing/ServiceFAQAccordion'
 import { ServiceExtendedContent } from '@/components/marketing/ServiceExtendedContent'
 import { HardwoodInstallationMarketingSections } from '@/components/marketing/HardwoodInstallationMarketingSections'
+import { ImFinalCtaBand } from '@/components/marketing/InternalMarketingUI'
 import { WaterDamageMarketingSections } from '@/components/marketing/WaterDamageMarketingSections'
 import { ExtendExistingHardwoodMarketingSections } from '@/components/marketing/ExtendExistingHardwoodMarketingSections'
 import { ScreenAndCoatMarketingSections } from '@/components/marketing/ScreenAndCoatMarketingSections'
 import { SelfLevelingMarketingSections } from '@/components/marketing/SelfLevelingMarketingSections'
 import { CustomStairsMarketingSections } from '@/components/marketing/CustomStairsMarketingSections'
 import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/siteConfig'
-import { hardwoodFinalCta, hardwoodHero } from '@/data/hardwoodInstallationMarketing'
+import { hardwoodFinalCta } from '@/data/hardwoodInstallationMarketing'
 import {
   extendExistingHardwoodFaqs,
   extendExistingHardwoodFaqSectionTitle,
@@ -282,33 +283,29 @@ export default async function ServicePage({ params }: { params: { slug: string }
           : null
 
   const customHero =
-    service.slug === 'hardwood-installation'
-      ? hardwoodHero
-      : service.slug === 'water-damage-services'
-        ? waterDamageHero
-        : service.slug === 'extend-existing-hardwood'
-          ? extendExistingHardwoodHero
-          : service.slug === 'screen-and-coat'
-            ? screenAndCoatHero
-            : service.slug === 'self-leveling'
-              ? selfLevelingHero
-              : service.slug === 'stairs'
-                ? customStairsHero
-                : null
-
-  const finalCtaCopy = isHardwoodInstallationLayout
-    ? hardwoodFinalCta
-    : isWaterDamageLayout
-      ? waterDamageFinalCta
-      : isExtendExistingHardwoodLayout
-        ? extendExistingHardwoodFinalCta
-        : isScreenAndCoatLayout
-          ? screenAndCoatFinalCta
-          : isSelfLevelingLayout
-            ? selfLevelingFinalCta
-            : isCustomStairsLayout
-              ? customStairsFinalCta
+    service.slug === 'water-damage-services'
+      ? waterDamageHero
+      : service.slug === 'extend-existing-hardwood'
+        ? extendExistingHardwoodHero
+        : service.slug === 'screen-and-coat'
+          ? screenAndCoatHero
+          : service.slug === 'self-leveling'
+            ? selfLevelingHero
+            : service.slug === 'stairs'
+              ? customStairsHero
               : null
+
+  const finalCtaCopy = isWaterDamageLayout
+    ? waterDamageFinalCta
+    : isExtendExistingHardwoodLayout
+      ? extendExistingHardwoodFinalCta
+      : isScreenAndCoatLayout
+        ? screenAndCoatFinalCta
+        : isSelfLevelingLayout
+          ? selfLevelingFinalCta
+          : isCustomStairsLayout
+            ? customStairsFinalCta
+            : null
 
   const heroImageSrc = SERVICE_HERO_BG[service.slug] ?? '/assets/project1.jpg'
   const heroImageAlt = `${service.name} — Summit Flooring`
@@ -318,95 +315,97 @@ export default async function ServicePage({ params }: { params: { slug: string }
       {service.enableServiceSchema && <JsonLd schema={serviceSchemaRecord} />}
       <JsonLd schema={faqPageSchema} />
       <div className="bg-white">
-        <PremiumHeroSection imageSrc={heroImageSrc} imageAlt={heroImageAlt}>
-          <div className="max-w-2xl">
-            <PremiumHeroGlassPanel
-              className={`min-w-0 flex w-full flex-col ${heroStretch ? 'lg:min-h-0' : ''}`}
-            >
-              {customHero ? (
-                <>
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-secondary-800">
-                    {customHero.kicker}
-                  </p>
-                  <h1 className="mb-4 text-4xl font-bold text-primary sm:text-5xl lg:text-6xl">
-                    {customHero.headline}
-                  </h1>
-                  <p className="mb-3 text-lg font-medium leading-relaxed text-primary sm:text-xl">
-                    {customHero.subheadline}
-                  </p>
-                  <p className="mb-3 text-base leading-relaxed text-gray-700 sm:text-lg">
-                    {customHero.supporting}
-                  </p>
-                  <p className="mb-8 text-base leading-relaxed text-gray-600 sm:text-[17px]">
-                    {customHero.tertiary}
-                  </p>
-                  <div className={`mt-auto flex flex-col gap-4 sm:flex-row ${heroStretch ? 'pt-2' : ''}`}>
-                    <CTA href="/free-estimate" variant="primary" className="px-8 py-4 text-lg shadow-lg">
-                      Get Free Estimate
-                    </CTA>
-                    <a
-                      href={SITE_PHONE_TEL}
-                      className="cta-button-secondary flex items-center justify-center gap-2 px-8 py-4 text-lg shadow-lg"
-                    >
-                      Speak With a Specialist
-                    </a>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-secondary-800">
-                    Summit Flooring
-                  </p>
-                  <h1 className="mb-2 text-4xl font-bold text-primary sm:text-5xl lg:text-6xl">
-                    {service.slug === 'hardwood-refinishing' ? 'Hardwood Refinishing' : service.name}
-                  </h1>
-                  {service.slug === 'hardwood-refinishing' && (
-                    <p className="mb-5 text-xl font-semibold text-primary sm:text-2xl">
-                      Bring Your Wood Floors Back to Life
-                    </p>
-                  )}
-                  <div
-                    className={`mb-8 max-w-none text-gray-700 [&_p]:mb-3 [&_p]:text-gray-600 [&_p:last-child]:mb-0 ${
-                      hasBelowFold ? 'text-base sm:text-lg leading-relaxed' : 'text-lg sm:text-xl leading-relaxed'
-                    }`}
-                    dangerouslySetInnerHTML={{
-                      __html: descriptionToHtml(hasBelowFold ? heroDescription : service.description),
-                    }}
-                  />
-                  <div className={`flex flex-col gap-4 sm:flex-row ${hasBelowFold ? 'mt-auto pt-2' : ''}`}>
-                    <CTA href="/free-estimate" variant="primary" className="px-8 py-4 text-lg shadow-lg">
-                      Get Free Estimate
-                    </CTA>
-                    <a
-                      href={SITE_PHONE_TEL}
-                      className="cta-button-secondary flex items-center justify-center gap-2 px-8 py-4 text-lg shadow-lg"
-                    >
-                      Call {SITE_PHONE_DISPLAY}
-                    </a>
-                  </div>
-                </>
-              )}
-            </PremiumHeroGlassPanel>
-            <div className="mt-8 lg:hidden">
-              <PremiumHeroGlassPanel>
-                <h2 className="mb-2 text-xl font-bold text-primary sm:text-2xl">
-                  Get your free estimate
-                </h2>
-                <p className="mb-4 text-sm text-gray-600">
-                  We&apos;ll respond quickly — no obligation.
-                </p>
-                <HeroLeadForm
-                  defaultService={mapServiceSlugToLeadService(service.slug)}
-                  formId={`mobile-legacy-${service.slug}`}
-                />
-              </PremiumHeroGlassPanel>
-            </div>
-          </div>
-        </PremiumHeroSection>
-
         {isHardwoodInstallationLayout ? (
           <HardwoodInstallationMarketingSections />
-        ) : isWaterDamageLayout ? (
+        ) : (
+          <PremiumHeroSection imageSrc={heroImageSrc} imageAlt={heroImageAlt}>
+            <div className="max-w-2xl">
+              <PremiumHeroGlassPanel
+                className={`min-w-0 flex w-full flex-col ${heroStretch ? 'lg:min-h-0' : ''}`}
+              >
+                {customHero ? (
+                  <>
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-secondary-800">
+                      {customHero.kicker}
+                    </p>
+                    <h1 className="mb-4 text-4xl font-bold text-primary sm:text-5xl lg:text-6xl">
+                      {customHero.headline}
+                    </h1>
+                    <p className="mb-3 text-lg font-medium leading-relaxed text-primary sm:text-xl">
+                      {customHero.subheadline}
+                    </p>
+                    <p className="mb-3 text-base leading-relaxed text-gray-700 sm:text-lg">
+                      {customHero.supporting}
+                    </p>
+                    <p className="mb-8 text-base leading-relaxed text-gray-600 sm:text-[17px]">
+                      {customHero.tertiary}
+                    </p>
+                    <div className={`mt-auto flex flex-col gap-4 sm:flex-row ${heroStretch ? 'pt-2' : ''}`}>
+                      <CTA href="/free-estimate" variant="primary" className="px-8 py-4 text-lg shadow-lg">
+                        Get Free Estimate
+                      </CTA>
+                      <a
+                        href={SITE_PHONE_TEL}
+                        className="cta-button-secondary flex items-center justify-center gap-2 px-8 py-4 text-lg shadow-lg"
+                      >
+                        Speak With a Specialist
+                      </a>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-secondary-800">
+                      Summit Flooring
+                    </p>
+                    <h1 className="mb-2 text-4xl font-bold text-primary sm:text-5xl lg:text-6xl">
+                      {service.slug === 'hardwood-refinishing' ? 'Hardwood Refinishing' : service.name}
+                    </h1>
+                    {service.slug === 'hardwood-refinishing' && (
+                      <p className="mb-5 text-xl font-semibold text-primary sm:text-2xl">
+                        Bring Your Wood Floors Back to Life
+                      </p>
+                    )}
+                    <div
+                      className={`mb-8 max-w-none text-gray-700 [&_p]:mb-3 [&_p]:text-gray-600 [&_p:last-child]:mb-0 ${
+                        hasBelowFold ? 'text-base sm:text-lg leading-relaxed' : 'text-lg sm:text-xl leading-relaxed'
+                      }`}
+                      dangerouslySetInnerHTML={{
+                        __html: descriptionToHtml(hasBelowFold ? heroDescription : service.description),
+                      }}
+                    />
+                    <div className={`flex flex-col gap-4 sm:flex-row ${hasBelowFold ? 'mt-auto pt-2' : ''}`}>
+                      <CTA href="/free-estimate" variant="primary" className="px-8 py-4 text-lg shadow-lg">
+                        Get Free Estimate
+                      </CTA>
+                      <a
+                        href={SITE_PHONE_TEL}
+                        className="cta-button-secondary flex items-center justify-center gap-2 px-8 py-4 text-lg shadow-lg"
+                      >
+                        Call {SITE_PHONE_DISPLAY}
+                      </a>
+                    </div>
+                  </>
+                )}
+              </PremiumHeroGlassPanel>
+              <div className="mt-8 lg:hidden">
+                <PremiumHeroGlassPanel>
+                  <h2 className="mb-2 text-xl font-bold text-primary sm:text-2xl">
+                    Get your free estimate
+                  </h2>
+                  <p className="mb-4 text-sm text-gray-600">
+                    We&apos;ll respond quickly — no obligation.
+                  </p>
+                  <HeroLeadForm
+                    defaultService={mapServiceSlugToLeadService(service.slug)}
+                    formId={`mobile-legacy-${service.slug}`}
+                  />
+                </PremiumHeroGlassPanel>
+              </div>
+            </div>
+          </PremiumHeroSection>
+        )}
+
+        {!isHardwoodInstallationLayout && (isWaterDamageLayout ? (
           <WaterDamageMarketingSections />
         ) : isExtendExistingHardwoodLayout ? (
           <ExtendExistingHardwoodMarketingSections />
@@ -427,7 +426,7 @@ export default async function ServicePage({ params }: { params: { slug: string }
               }
             />
           )
-        )}
+        ))}
 
         {/* Benefits Section */}
         {!usesCustomMarketingLayout && (
@@ -615,28 +614,37 @@ export default async function ServicePage({ params }: { params: { slug: string }
 
         <ServiceAreasSection />
 
-        {/* CTA Section */}
-        <section className="bg-primary py-16 text-white lg:py-24">
-          <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-            <h2 className="mb-4 text-3xl font-bold text-secondary sm:text-4xl">
-              {finalCtaCopy
-                ? finalCtaCopy.headline
-                : service.slug === 'hardwood-refinishing'
-                  ? 'Ready to Transform Your Floors?'
-                  : 'Ready to Get Started?'}
-            </h2>
-            <p className="mb-8 text-xl text-primary-100">
-              {finalCtaCopy
-                ? finalCtaCopy.sub
-                : service.slug === 'hardwood-refinishing'
-                  ? "Tell us about your project — rooms, timeline, pets, or ideas you already have. Our team will contact you within 1 business day to review your floors, walk you through the process, and provide a clear, no-pressure estimate."
-                  : `Get a free estimate for your ${service.name.toLowerCase()} project today.`}
-            </p>
-            <CTA href="/free-estimate" variant="primary" className="px-8 py-4 text-lg font-semibold">
-              {finalCtaCopy ? finalCtaCopy.cta : 'Get Free Estimate'}
-            </CTA>
-          </div>
-        </section>
+        {isHardwoodInstallationLayout ? (
+          <ImFinalCtaBand
+            headline={hardwoodFinalCta.headline}
+            body={hardwoodFinalCta.sub}
+            primaryLabel={hardwoodFinalCta.cta}
+            secondaryLabel="Speak With a Specialist"
+            secondaryHref={SITE_PHONE_TEL}
+          />
+        ) : (
+          <section className="bg-primary py-16 text-white lg:py-24">
+            <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+              <h2 className="mb-4 text-3xl font-bold text-secondary sm:text-4xl">
+                {finalCtaCopy
+                  ? finalCtaCopy.headline
+                  : service.slug === 'hardwood-refinishing'
+                    ? 'Ready to Transform Your Floors?'
+                    : 'Ready to Get Started?'}
+              </h2>
+              <p className="mb-8 text-xl text-primary-100">
+                {finalCtaCopy
+                  ? finalCtaCopy.sub
+                  : service.slug === 'hardwood-refinishing'
+                    ? "Tell us about your project — rooms, timeline, pets, or ideas you already have. Our team will contact you within 1 business day to review your floors, walk you through the process, and provide a clear, no-pressure estimate."
+                    : `Get a free estimate for your ${service.name.toLowerCase()} project today.`}
+              </p>
+              <CTA href="/free-estimate" variant="primary" className="px-8 py-4 text-lg font-semibold">
+                {finalCtaCopy ? finalCtaCopy.cta : 'Get Free Estimate'}
+              </CTA>
+            </div>
+          </section>
+        )}
       </div>
     </>
   )
