@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { HeroCompareWipe } from '@/components/marketing/HeroCompareWipe'
 import { Services } from '@/components/marketing/Services'
 import { AboutUs } from '@/components/marketing/AboutUs'
-import { Testimonials } from '@/components/marketing/Testimonials'
 import { WhyChooseUs } from '@/components/marketing/WhyChooseUs'
 import { ContactSection } from '@/components/marketing/ContactSection'
 import { CTA } from '@/components/ui/CTA'
@@ -82,8 +81,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <Testimonials />
 
       <section className="bg-secondary-50 py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

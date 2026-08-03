@@ -68,12 +68,6 @@ export function Footer() {
               ))}
             </div>
           </div>
-          <div className="inline-block border border-secondary/30 px-5 py-4">
-            <div className="text-secondary text-sm font-bold tracking-[0.15em]">★★★★★ GOOGLE REVIEWS</div>
-            <div className="mt-1 text-[10px] font-semibold uppercase tracking-widest text-white/60">
-              Hardwood Flooring Specialists
-            </div>
-          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">

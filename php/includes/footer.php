@@ -10,7 +10,6 @@ if (!defined('BASE_PATH')) require __DIR__ . '/../config.php';
         <p class="text-white/80 mb-4 text-sm leading-relaxed">
           Elegant, durable flooring installed with precision and care. Denver's trusted hardwood flooring experts.
         </p>
-        <div class="text-secondary text-sm font-semibold mb-1">★★★★★ Google Reviews</div>
         <div class="text-white/95 text-xs font-semibold uppercase tracking-wide">Hardwood Flooring Specialists</div>
       </div>
       <div>

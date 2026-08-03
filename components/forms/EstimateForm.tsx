@@ -176,12 +176,6 @@ export function EstimateForm({ defaultService, prefilledDetails, compact = false
           <Phone className="h-5 w-5" aria-hidden />
           Call {SITE_PHONE_DISPLAY}
         </a>
-        <p className="text-sm text-green-800/90">
-          <Link href="/reviews" className="font-semibold underline underline-offset-2 hover:text-green-900">
-            Read Google reviews
-          </Link>{' '}
-          from Denver-area homeowners.
-        </p>
       </div>
     )
   }

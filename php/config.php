@@ -56,6 +56,5 @@ $flooringMenu = [
 $aboutMenu = [
     ['name' => 'About Us', 'href' => '/about'],
     ['name' => 'Warranty', 'href' => '/warranty'],
-    ['name' => 'Google Reviews', 'href' => '/reviews'],
     ['name' => 'Service Areas', 'href' => '/service-areas'],
 ];

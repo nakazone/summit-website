@@ -26,6 +26,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/reviews',
+        destination: '/',
+        permanent: true,
+      },
+      {
         source: '/services/hardwood-flooring',
         destination: '/services/hardwood-installation',
         permanent: true,

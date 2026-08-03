@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { EstimateForm } from '@/components/forms/EstimateForm'
-import { CheckCircle, Phone, Clock, Shield, Star, MapPin } from 'lucide-react'
+import { CheckCircle, Phone, Clock, Shield, MapPin } from 'lucide-react'
 import { generateMetadata as generateSEOMetadata } from '@/lib/seo'
 import {
   SERVICE_AREA_SHORT,
@@ -62,13 +62,6 @@ export default function FreeEstimatePage({
                 <Phone className="h-5 w-5 shrink-0" aria-hidden />
                 Call now
               </a>
-              <Link
-                href="/reviews"
-                className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-primary hover:underline"
-              >
-                <Star className="h-4 w-4 fill-secondary text-secondary" aria-hidden />
-                See Google reviews
-              </Link>
             </div>
           </div>
         </div>

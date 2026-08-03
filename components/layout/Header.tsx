@@ -13,7 +13,6 @@ type NavChild = { name: string; href: string; badge?: string }
 const aboutDropdownItems: NavChild[] = [
   { name: 'About Us', href: '/about' },
   { name: 'Warranty', href: '/warranty' },
-  { name: 'Google Reviews', href: '/reviews' },
   { name: 'Service Areas', href: '/service-areas' },
 ]
 

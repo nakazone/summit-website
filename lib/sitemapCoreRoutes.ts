@@ -64,7 +64,6 @@ export function getCoreSeoSitemapEntries(baseUrl: string, now: Date): MetadataRo
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
-    { url: u('/reviews'), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: u('/about'), lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: u('/blog'), lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: u('/contact'), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },

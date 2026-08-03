@@ -14,7 +14,6 @@ if (!defined('BASE_PATH')) require __DIR__ . '/../config.php';
           <div class="absolute top-full left-0 mt-1 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
             <a href="<?php echo base_url('/about'); ?>" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 text-sm">About Us</a>
             <a href="<?php echo base_url('/warranty'); ?>" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 text-sm">Warranty</a>
-            <a href="<?php echo base_url('/reviews'); ?>" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 text-sm">Google Reviews</a>
             <a href="<?php echo base_url('/service-areas'); ?>" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 text-sm">Service Areas</a>
           </div>
         </div>
