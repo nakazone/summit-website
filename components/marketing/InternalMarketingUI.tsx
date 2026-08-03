@@ -68,16 +68,16 @@ export function InternalPageHero({
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl justify-center px-4 sm:px-6 lg:px-8">
         <div
-          className="max-w-2xl border border-primary/10 bg-[#f7f3ec] px-6 py-8 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.55)] sm:px-9 sm:py-10 lg:max-w-3xl"
+          className="w-full max-w-2xl border border-primary/10 bg-[#f7f3ec] px-6 py-8 text-center shadow-[0_28px_70px_-20px_rgba(0,0,0,0.55)] sm:px-9 sm:py-10 lg:max-w-3xl"
           style={{ clipPath: angularClip }}
         >
           <p className="summit-section-label mb-4 text-secondary-800">{kicker}</p>
           <h1 className="text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-primary sm:text-5xl lg:text-[3.25rem]">
             {headline}
           </h1>
-          <div className="summit-accent-line mt-5" />
+          <div className="mx-auto summit-accent-line mt-5" />
           <div className="mt-6 space-y-3 text-base leading-relaxed text-primary/80 sm:text-lg [&_p]:text-primary/80">
             {children}
           </div>
@@ -99,7 +99,7 @@ export function ImHeroActions({
   secondaryHref: string
 }) {
   return (
-    <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+    <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
       <CTA href={primaryHref} variant="primary" className="px-8 py-4 text-lg">
         {primaryLabel}
       </CTA>
