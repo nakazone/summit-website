@@ -27,7 +27,7 @@ export function ImReveal({
 const angularClip =
   'polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))'
 
-/** Full-bleed hero — photo background with Summit glass copy panel for readable type. */
+/** Full-bleed hero — solid light copy panel for reliable contrast over floor photos. */
 export function InternalPageHero({
   imageSrc,
   imageAlt,
@@ -55,11 +55,11 @@ export function InternalPageHero({
           priority={priority}
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-black/85 via-primary/70 to-black/50"
+          className="absolute inset-0 bg-gradient-to-t from-black/70 via-primary/45 to-black/35"
           aria-hidden
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-black/55 via-transparent to-black/30"
+          className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/20"
           aria-hidden
         />
         <div
@@ -70,7 +70,7 @@ export function InternalPageHero({
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
-          className="max-w-2xl border border-white/25 bg-white/92 px-6 py-8 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.55)] backdrop-blur-md sm:px-9 sm:py-10 lg:max-w-3xl"
+          className="max-w-2xl border border-primary/10 bg-[#f7f3ec] px-6 py-8 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.55)] sm:px-9 sm:py-10 lg:max-w-3xl"
           style={{ clipPath: angularClip }}
         >
           <p className="summit-section-label mb-4 text-secondary-800">{kicker}</p>
@@ -78,7 +78,7 @@ export function InternalPageHero({
             {headline}
           </h1>
           <div className="summit-accent-line mt-5" />
-          <div className="mt-6 space-y-3 text-base leading-relaxed text-gray-700 sm:text-lg">
+          <div className="mt-6 space-y-3 text-base leading-relaxed text-primary/80 sm:text-lg [&_p]:text-primary/80">
             {children}
           </div>
         </div>
