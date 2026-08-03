@@ -103,8 +103,8 @@ export function ContactGallery() {
               />
             ))}
           </div>
-          <Link href="/portfolio" className="text-xs font-semibold text-primary hover:text-secondary">
-            View portfolio →
+          <Link href="/free-estimate" className="text-xs font-semibold text-primary hover:text-secondary">
+            Get a free estimate →
           </Link>
         </div>
       </div>

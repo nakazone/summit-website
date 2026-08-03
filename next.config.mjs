@@ -7,7 +7,22 @@ const nextConfig = {
     return [
       {
         source: '/project-cost',
-        destination: '/calculator',
+        destination: '/free-estimate',
+        permanent: true,
+      },
+      {
+        source: '/calculator',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/portfolio',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/floor-customizer',
+        destination: '/',
         permanent: true,
       },
       {

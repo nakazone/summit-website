@@ -250,7 +250,7 @@ export default async function CityServiceAreaPage({
                   {cityProjects.map((project) => (
                     <Link
                       key={project.id}
-                      href={`/portfolio?city=${project.citySlug}`}
+                      href="/free-estimate"
                       className="group bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 hover:shadow-lg hover:border-primary/10 transition-all"
                     >
                       <div className="relative aspect-[4/3] overflow-hidden bg-bg-light">
@@ -280,8 +280,8 @@ export default async function CityServiceAreaPage({
               </p>
             )}
             <p className="mt-6">
-              <Link href="/portfolio" className="text-primary font-medium hover:underline">
-                View full portfolio →
+              <Link href="/free-estimate" className="text-primary font-medium hover:underline">
+                Get a free estimate →
               </Link>
             </p>
           </div>

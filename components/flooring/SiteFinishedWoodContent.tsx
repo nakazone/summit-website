@@ -198,18 +198,18 @@ export function SiteFinishedWoodContent() {
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-5 rounded-2xl border border-primary-100 bg-white p-6 shadow-md sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wide text-primary-600">Interactive tool</p>
-              <h2 className="mt-1 font-sans text-2xl font-bold text-primary sm:text-3xl">Try the Floor Customizer</h2>
+              <p className="text-xs font-semibold uppercase tracking-wide text-primary-600">Next step</p>
+              <h2 className="mt-1 font-sans text-2xl font-bold text-primary sm:text-3xl">Get a free estimate</h2>
               <p className="mt-2 text-base text-gray-600">
-                Choose wood species, grade, DuraSeal stain, and finish in one guided flow—then open a free estimate with
-                your selections already filled in.
+                Tell us about your site-finished wood project — we&apos;ll review species, stain, and finish options
+                with you in person.
               </p>
             </div>
             <Link
-              href="/floor-customizer"
+              href="/free-estimate"
               className="cta-button cta-button-sm shrink-0 text-center"
             >
-              Try the Floor Customizer →
+              Get Free Estimate →
             </Link>
           </div>
         </div>

@@ -13,7 +13,6 @@ if (!defined('BASE_PATH')) require __DIR__ . '/../config.php';
           <a href="<?php echo base_url('/about'); ?>" class="px-4 py-2 text-white/90 hover:text-secondary text-sm font-medium rounded-md hover:bg-white/5 flex items-center gap-1">About <span>▼</span></a>
           <div class="absolute top-full left-0 mt-1 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
             <a href="<?php echo base_url('/about'); ?>" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 text-sm">About Us</a>
-            <a href="<?php echo base_url('/portfolio'); ?>" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 text-sm">Portfolio</a>
             <a href="<?php echo base_url('/warranty'); ?>" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 text-sm">Warranty</a>
             <a href="<?php echo base_url('/reviews'); ?>" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 text-sm">Google Reviews</a>
             <a href="<?php echo base_url('/service-areas'); ?>" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 text-sm">Service Areas</a>
@@ -35,7 +34,6 @@ if (!defined('BASE_PATH')) require __DIR__ . '/../config.php';
             <?php endforeach; ?>
           </div>
         </div>
-        <a href="<?php echo base_url('/portfolio'); ?>" class="px-4 py-2 text-white/90 hover:text-secondary text-sm font-medium rounded-md hover:bg-white/5">Portfolio</a>
         <a href="<?php echo base_url('/contact'); ?>" class="px-4 py-2 text-white/90 hover:text-secondary text-sm font-medium rounded-md hover:bg-white/5">Contact</a>
         <a href="<?php echo base_url('/free-estimate'); ?>" class="cta-button-secondary ml-2 !py-2 text-sm">Get Free Estimate</a>
       </nav>
@@ -51,7 +49,6 @@ if (!defined('BASE_PATH')) require __DIR__ . '/../config.php';
           <a href="<?php echo base_url('/'); ?>" class="block py-2 text-white/90 hover:text-secondary">Home</a>
           <a href="<?php echo base_url('/about'); ?>" class="block py-2 text-white/90 hover:text-secondary">About</a>
           <a href="<?php echo base_url('/services'); ?>" class="block py-2 text-white/90 hover:text-secondary">Services</a>
-          <a href="<?php echo base_url('/portfolio'); ?>" class="block py-2 text-white/90 hover:text-secondary">Portfolio</a>
           <a href="<?php echo base_url('/contact'); ?>" class="block py-2 text-white/90 hover:text-secondary">Contact</a>
           <a href="<?php echo base_url('/free-estimate'); ?>" class="cta-button-secondary block text-center mt-4">Get Free Estimate</a>
         </div>

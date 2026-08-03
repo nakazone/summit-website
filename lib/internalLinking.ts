@@ -23,7 +23,6 @@ export const FOOTER_COMPANY_LINKS = [
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
   { name: 'Blog', href: '/blog' },
-  { name: 'Portfolio', href: '/portfolio' },
   { name: 'Reviews', href: '/reviews' },
   { name: 'Warranty', href: '/warranty' },
   { name: 'Locations', href: '/locations' },

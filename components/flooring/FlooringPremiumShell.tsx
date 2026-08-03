@@ -36,14 +36,13 @@ export function FlooringPremiumShell({
                 Our work in {flooringPageTitle}
               </h2>
               <p className="mb-8 text-lg text-text-light">
-                Sample projects featuring {flooringPageTitle}. View the full portfolio filtered by this
-                flooring type.
+                Sample projects featuring {flooringPageTitle}. Love the look? Request a free estimate.
               </p>
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {flooringProjects.slice(0, 6).map((project) => (
                   <Link
                     key={project.id}
-                    href={`/portfolio?flooring=${slug}`}
+                    href="/free-estimate"
                     className="group overflow-hidden rounded-xl border border-gray-100 bg-white shadow-md transition-all hover:border-primary/10 hover:shadow-lg"
                   >
                     <div className="relative min-h-[48vh] w-full overflow-hidden bg-bg-light sm:min-h-[320px] lg:min-h-[360px]">
@@ -68,8 +67,8 @@ export function FlooringPremiumShell({
                 ))}
               </div>
               <p className="mt-6">
-                <Link href={`/portfolio?flooring=${slug}`} className="font-medium text-primary hover:underline">
-                  View all {flooringPageTitle} projects →
+                <Link href="/free-estimate" className="font-medium text-primary hover:underline">
+                  Request a free estimate →
                 </Link>
               </p>
             </div>

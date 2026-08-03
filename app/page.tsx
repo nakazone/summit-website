@@ -76,8 +76,8 @@ export default function HomePage() {
             />
           </div>
           <div className="mt-10">
-            <Link href="/portfolio" className="cta-button cta-button-sm text-sm">
-              See All Projects
+            <Link href="/free-estimate" className="cta-button cta-button-sm text-sm">
+              Get a Free Estimate
             </Link>
           </div>
         </div>
@@ -120,15 +120,15 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/88 to-primary/80" aria-hidden />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-xl">
-            <span className="summit-section-label mb-4 block text-secondary">Calculator</span>
+            <span className="summit-section-label mb-4 block text-secondary">Free Estimate</span>
             <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Estimate your project cost
+              Ready for a clear quote?
             </h2>
             <p className="mb-10 text-lg leading-relaxed text-white/75">
-              Get a ballpark number before you call — answer a few quick questions on our dedicated page.
+              Tell us about your project — we&apos;ll confirm we serve your area and follow up with next steps.
             </p>
-            <CTA href="/calculator" variant="primary" className="text-lg">
-              Open calculator
+            <CTA href="/free-estimate" variant="primary" className="text-lg">
+              Get Free Estimate
             </CTA>
           </div>
         </div>

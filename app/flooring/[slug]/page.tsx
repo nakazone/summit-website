@@ -152,7 +152,7 @@ export default async function FlooringTypePage({
               {flooringProjects.slice(0, 6).map((project) => (
                 <Link
                   key={project.id}
-                  href={`/portfolio?flooring=${params.slug}`}
+                  href="/free-estimate"
                   className="group bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 hover:shadow-lg hover:border-primary/10 transition-all"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-bg-light">
@@ -175,8 +175,8 @@ export default async function FlooringTypePage({
               ))}
             </div>
             <p className="mt-6">
-              <Link href={`/portfolio?flooring=${params.slug}`} className="text-primary font-medium hover:underline">
-                View all {page.title} projects →
+              <Link href="/free-estimate" className="text-primary font-medium hover:underline">
+                Request a free estimate →
               </Link>
             </p>
           </div>

@@ -12,7 +12,6 @@ type NavChild = { name: string; href: string; badge?: string }
 
 const aboutDropdownItems: NavChild[] = [
   { name: 'About Us', href: '/about' },
-  { name: 'Portfolio', href: '/portfolio' },
   { name: 'Warranty', href: '/warranty' },
   { name: 'Google Reviews', href: '/reviews' },
   { name: 'Service Areas', href: '/service-areas' },
@@ -38,9 +37,6 @@ const navigation: NavItem[] = [
   { name: 'About', href: '/#about', children: aboutDropdownItems },
   { name: 'Services', href: '/services', children: servicesDropdownItems },
   { name: 'Flooring', href: '/flooring', children: flooringDropdownItems },
-  { name: 'Floor Customizer', href: '/floor-customizer', badge: 'New' },
-  { name: 'Portfolio', href: '/portfolio' },
-  { name: 'Calculator', href: '/calculator' },
   { name: 'Contact', href: '/contact' },
 ]
 

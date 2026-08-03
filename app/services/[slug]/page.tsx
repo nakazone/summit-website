@@ -576,13 +576,13 @@ export default async function ServicePage({ params }: { params: { slug: string }
                 Our work in {service.name}
               </h2>
               <p className="text-lg text-gray-600 mb-8">
-                Sample projects for this service. View the full portfolio filtered by {service.name}.
+                Sample projects for this service. Request an estimate if something similar fits your home.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {serviceProjects.slice(0, 6).map((project) => (
                   <Link
                     key={project.id}
-                    href={`/portfolio?service=${service.slug}`}
+                    href="/free-estimate"
                     className="group bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 hover:shadow-lg hover:border-primary/10 transition-all"
                   >
                     <div className="relative min-h-[48vh] w-full overflow-hidden bg-bg-light sm:min-h-[320px] lg:min-h-[360px]">
@@ -605,8 +605,8 @@ export default async function ServicePage({ params }: { params: { slug: string }
                 ))}
               </div>
               <p className="mt-6">
-                <Link href={`/portfolio?service=${service.slug}`} className="text-primary font-medium hover:underline">
-                  View all {service.name} projects →
+                <Link href="/free-estimate" className="text-primary font-medium hover:underline">
+                  Request a free estimate →
                 </Link>
               </p>
             </div>
