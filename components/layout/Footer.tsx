@@ -8,7 +8,6 @@ import {
   SITE_EMAIL_MAILTO,
   SITE_PHONE_DISPLAY,
   SITE_PHONE_TEL,
-  getGoogleMapsBusinessSearchUrl,
 } from '@/lib/siteConfig'
 
 const socialLinks = [
@@ -39,19 +38,18 @@ const footerLocalSeoLinks = [
 export function Footer() {
   return (
     <footer className="relative bg-primary text-white">
-      {/* Gold accent top line */}
       <div className="h-px bg-gradient-to-r from-transparent via-secondary to-transparent" aria-hidden />
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-        {/* Logo + tagline row */}
-        <div className="mb-12 flex flex-col gap-8 border-b border-white/10 pb-12 lg:flex-row lg:items-start lg:justify-between">
-          <div className="max-w-sm">
+        {/* Single row: brand + Services + Flooring + Contact */}
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8 xl:gap-12">
+          <div>
             <Image
               src="/assets/logoSummitFlooring.png"
               alt="Summit Flooring logo — hardwood and LVP flooring contractor in Denver, Colorado"
               width={200}
               height={200}
-              className="mb-5 h-28 w-auto object-contain sm:h-36"
+              className="mb-5 h-24 w-auto object-contain sm:h-28"
             />
             <p className="text-sm leading-relaxed text-white/65">
               Elegant, durable flooring installed with precision and care. Denver&apos;s trusted hardwood
@@ -68,10 +66,7 @@ export function Footer() {
               ))}
             </div>
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">
-          {/* Services */}
           <div>
             <h4 className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-secondary">Services</h4>
             <div className="mb-4 h-px w-8 bg-secondary/50" aria-hidden />
@@ -89,7 +84,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Flooring */}
           <div>
             <h4 className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-secondary">Flooring</h4>
             <div className="mb-4 h-px w-8 bg-secondary/50" aria-hidden />
@@ -107,7 +101,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
             <h4 className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-secondary">Contact Us</h4>
             <div className="mb-4 h-px w-8 bg-secondary/50" aria-hidden />
@@ -117,17 +110,7 @@ export function Footer() {
                   <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
                   Address
                 </strong>
-                <address className="not-italic text-white/65">
-                  {SERVICE_AREA_SHORT}
-                </address>
-                <a
-                  href={getGoogleMapsBusinessSearchUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1 inline-block text-xs font-semibold text-secondary hover:underline"
-                >
-                  View Denver metro on Google Maps
-                </a>
+                <address className="not-italic text-white/65">{SERVICE_AREA_SHORT}</address>
               </div>
               <div>
                 <strong className="mb-1 block text-white">Phone:</strong>
@@ -162,12 +145,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-white/10 pt-8">
+        <div className="mt-14 border-t border-white/10 pt-8 text-center">
           <div className="mb-6">
             <h4 className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-secondary">
               Popular local searches
             </h4>
-            <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
+            <ul className="m-0 flex list-none flex-wrap items-center justify-center gap-x-5 gap-y-2 p-0">
               {footerLocalSeoLinks.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -180,11 +163,11 @@ export function Footer() {
               ))}
             </ul>
           </div>
-          <div className="flex flex-col items-center justify-between gap-3 md:flex-row">
+          <div className="flex flex-col items-center justify-center gap-3">
             <p className="text-xs text-white/50">
               &copy; {new Date().getFullYear()} Summit Flooring. All rights reserved.
             </p>
-            <div className="flex gap-6">
+            <div className="flex justify-center gap-6">
               {footerNavigation.legal.map((item) => (
                 <Link
                   key={item.name}
