@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { HeroCompareWipe } from '@/components/marketing/HeroCompareWipe'
+import { Hero } from '@/components/marketing/Hero'
 import { Services } from '@/components/marketing/Services'
 import { AboutUs } from '@/components/marketing/AboutUs'
 import { WhyChooseUs } from '@/components/marketing/WhyChooseUs'
@@ -32,7 +32,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd schema={flooringContractorSchema} />
-      <HeroCompareWipe />
+      <Hero />
       <AboutUs />
       <Services />
       <WhyChooseUs />

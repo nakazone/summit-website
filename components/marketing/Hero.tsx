@@ -1,10 +1,13 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import Link from 'next/link'
 import { Phone } from 'lucide-react'
+import { HeroLeadForm } from '@/components/HeroLeadForm'
 import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/siteConfig'
 
+/**
+ * Simple home hero: full-bleed background video + lead form.
+ */
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null)
 
@@ -12,29 +15,25 @@ export function Hero() {
     const video = videoRef.current
     if (!video) return
 
-    const handleLoadedMetadata = () => {
+    const tryPlay = () => {
       video.play().catch(() => {
-        /* Autoplay may be blocked; muted video usually plays */
+        /* Autoplay may be blocked; muted usually works */
       })
     }
 
-    const handleCanPlay = () => {
-      video.play().catch(() => {})
-    }
-
-    video.addEventListener('loadedmetadata', handleLoadedMetadata)
-    video.addEventListener('canplay', handleCanPlay)
+    video.addEventListener('loadedmetadata', tryPlay)
+    video.addEventListener('canplay', tryPlay)
     video.load()
 
     return () => {
-      video.removeEventListener('loadedmetadata', handleLoadedMetadata)
-      video.removeEventListener('canplay', handleCanPlay)
+      video.removeEventListener('loadedmetadata', tryPlay)
+      video.removeEventListener('canplay', tryPlay)
     }
   }, [])
 
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden text-white">
-      <div className="absolute inset-0 z-0 h-full w-full" aria-hidden="true">
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden text-white">
+      <div className="absolute inset-0 z-0" aria-hidden="true">
         <video
           ref={videoRef}
           autoPlay
@@ -42,64 +41,51 @@ export function Hero() {
           muted
           playsInline
           preload="metadata"
-          className="absolute left-0 top-0 h-full w-full object-cover"
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-          }}
+          className="absolute inset-0 h-full w-full object-cover"
         >
-          <source src="/videos/0424.mp4" type="video/mp4" />
+          <source src="/assets/backgroundVideo.mp4" type="video/mp4" />
         </video>
-
-        {/* Dramatic summit overlay — dark base rising to lighter center */}
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-primary/75 to-black/55" />
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/60 via-transparent to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-primary/65 to-black/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/20" />
+        <div className="absolute bottom-0 left-0 right-0 h-16 bg-white summit-mountain-edge-top" />
       </div>
 
-      <div className="relative z-20 mx-auto flex min-h-screen w-full max-w-7xl items-center px-4 py-28 sm:px-6 lg:px-8 lg:py-32">
-        <div className="w-full max-w-3xl lg:max-w-4xl">
-          <div className="mb-6 flex items-center gap-4">
-            <span className="summit-section-label text-secondary">Denver · Colorado</span>
-            <span className="h-px flex-1 max-w-[120px] bg-secondary/60" aria-hidden />
-          </div>
-
-          <h1 className="mb-6 text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-white drop-shadow-2xl sm:text-5xl lg:text-[3.75rem]">
-            <span className="block text-secondary">Elevate</span>
-            Denver Hardwood, LVP &amp; Floor Refinishing
-          </h1>
-
-          <p className="mb-10 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
-            Installation, sanding, and refinishing for homeowners and investors across the Denver metro
-            and Front Range. Free estimates and clear timelines.
-          </p>
-
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Link href="/free-estimate" className="cta-button text-lg">
-              Get Free Estimate
-            </Link>
-            <a href={SITE_PHONE_TEL} className="cta-button-outline-dark text-lg">
-              <Phone className="h-5 w-5" />
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-28 sm:px-6 lg:px-8 lg:py-32">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6 xl:col-span-7">
+            <p className="summit-section-label mb-4 text-secondary">Summit Flooring · Denver</p>
+            <h1 className="text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-white drop-shadow-lg sm:text-5xl lg:text-[3.25rem]">
+              Denver Hardwood, LVP &amp; Floor Refinishing
+            </h1>
+            <div className="summit-accent-line mt-5 bg-secondary" />
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
+              Installation, sanding, and refinishing for homeowners and investors across the Denver
+              metro. Free estimates and clear timelines.
+            </p>
+            <a
+              href={SITE_PHONE_TEL}
+              className="cta-button-outline-dark mt-8 inline-flex items-center gap-2 px-6 py-3 text-base"
+            >
+              <Phone className="h-5 w-5" aria-hidden />
               Call {SITE_PHONE_DISPLAY}
             </a>
           </div>
 
-          <div className="mt-12 flex flex-col gap-5 border-t border-white/15 pt-8 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <div className="text-secondary text-sm font-bold tracking-[0.15em]">★★★★★ GOOGLE REVIEWS</div>
-              <div className="mt-1 text-xs font-medium uppercase tracking-widest text-white/70">
-                Hardwood Flooring Specialists
+          <div className="lg:col-span-6 xl:col-span-5">
+            <div
+              className="border border-primary/10 bg-[#f7f3ec] p-6 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.55)] sm:p-8"
+              style={{
+                clipPath:
+                  'polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))',
+              }}
+            >
+              <h2 className="text-xl font-bold text-primary sm:text-2xl">Get your free estimate</h2>
+              <p className="mt-2 text-sm text-primary/70">
+                We&apos;ll respond within 1 business day — no obligation.
+              </p>
+              <div className="mt-6">
+                <HeroLeadForm formId="home-hero-lead" />
               </div>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {['Licensed & Insured', 'Premium Materials', 'Local Company'].map((tag) => (
-                <span
-                  key={tag}
-                  className="border border-white/20 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/80 backdrop-blur-sm"
-                >
-                  {tag}
-                </span>
-              ))}
             </div>
           </div>
         </div>
