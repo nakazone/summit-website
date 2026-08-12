@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
 import {
   Sparkles,
-  PanelTop,
+  Hammer,
   Droplets,
   UnfoldHorizontal,
   Paintbrush,
@@ -9,10 +9,10 @@ import {
   ArrowUpNarrowWide,
 } from 'lucide-react'
 
-/** Service slug ? icon for homepage Services grid (matches menuServices hrefs). */
+/** Service slug → icon for homepage Services grid (matches menuServices hrefs). */
 export const homeServiceIcons: Record<string, LucideIcon> = {
   'hardwood-refinishing': Sparkles,
-  'hardwood-installation': PanelTop,
+  'hardwood-installation': Hammer,
   'water-damage-services': Droplets,
   'extend-existing-hardwood': UnfoldHorizontal,
   'screen-and-coat': Paintbrush,
@@ -21,5 +21,5 @@ export const homeServiceIcons: Record<string, LucideIcon> = {
 }
 
 export function getHomeServiceIcon(slug: string): LucideIcon {
-  return homeServiceIcons[slug] ?? PanelTop
+  return homeServiceIcons[slug] ?? Hammer
 }

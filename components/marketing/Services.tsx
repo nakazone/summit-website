@@ -30,9 +30,7 @@ export function Services() {
               <Link
                 key={service.href}
                 href={service.href}
-                className={`group flex flex-col gap-6 border-b border-white/10 py-8 transition-colors hover:bg-white/[0.04] sm:flex-row sm:items-center sm:gap-10 sm:py-10 ${
-                  idx === 1 ? 'sm:flex-row-reverse' : ''
-                }`}
+                className="group flex flex-col gap-6 border-b border-white/10 py-8 transition-colors hover:bg-white/[0.04] sm:flex-row sm:items-center sm:gap-10 sm:py-10"
               >
                 <div className="flex h-16 w-16 shrink-0 items-center justify-center border border-secondary/40 bg-secondary/10 transition-colors group-hover:border-secondary group-hover:bg-secondary/20">
                   <Icon className="h-7 w-7 text-secondary" strokeWidth={1.75} />
