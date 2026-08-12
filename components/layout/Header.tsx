@@ -2,11 +2,11 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { useState, useRef, useEffect } from 'react'
-import { Lock, ChevronDown } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ChevronDown, Lock, Phone, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { menuServices } from '@/data/menuServices'
-import { SITE_PHONE_TEL } from '@/lib/siteConfig'
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '@/lib/siteConfig'
 
 type NavChild = { name: string; href: string; badge?: string }
 
@@ -29,7 +29,6 @@ type NavItem = {
   name: string
   href: string
   children?: NavChild[]
-  badge?: string
 }
 
 const navigation: NavItem[] = [
@@ -41,132 +40,119 @@ const navigation: NavItem[] = [
 
 const showAdminInHeader = process.env.NEXT_PUBLIC_SHOW_ADMIN_IN_HEADER === 'true'
 
+const angularClip =
+  'polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px))'
+
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false)
-  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false)
-  const [flooringDropdownOpen, setFlooringDropdownOpen] = useState(false)
-  const aboutDropdownRef = useRef<HTMLDivElement>(null)
-  const servicesDropdownRef = useRef<HTMLDivElement>(null)
-  const flooringDropdownRef = useRef<HTMLDivElement>(null)
+  const [scrolled, setScrolled] = useState(false)
+  const [openMenu, setOpenMenu] = useState<string | null>(null)
+  const [mobileOpenSection, setMobileOpenSection] = useState<string | null>(null)
+  const navRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      const target = event.target as Node
-      if (aboutDropdownRef.current && !aboutDropdownRef.current.contains(target)) {
-        setAboutDropdownOpen(false)
-      }
-      if (servicesDropdownRef.current && !servicesDropdownRef.current.contains(target)) {
-        setServicesDropdownOpen(false)
-      }
-      if (flooringDropdownRef.current && !flooringDropdownRef.current.contains(target)) {
-        setFlooringDropdownOpen(false)
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setOpenMenu(null)
       }
     }
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  return (
-    <header className="fixed top-0 left-0 right-0 bg-primary shadow-lg z-50">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 md:h-24 items-center justify-between">
-          {/* Logo */}
-          <div className="flex items-center flex-shrink-0">
-            <Link href="/" className="flex items-center" aria-label="Summit Flooring — Home">
-              <Image
-                src="/assets/logoSummitFlooring.png"
-                alt=""
-                width={90}
-                height={90}
-                className="h-14 md:h-20 w-auto object-contain"
-                priority
-              />
-            </Link>
-          </div>
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [mobileMenuOpen])
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex lg:items-center lg:gap-8 flex-1 justify-center">
+  const solid = scrolled || mobileMenuOpen
+
+  return (
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300',
+        solid
+          ? 'bg-primary/95 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.65)] backdrop-blur-md'
+          : 'bg-gradient-to-b from-black/55 via-black/25 to-transparent',
+      )}
+    >
+      <div
+        className={cn(
+          'h-px transition-opacity duration-300',
+          solid ? 'bg-gradient-to-r from-transparent via-secondary/70 to-transparent opacity-100' : 'opacity-0',
+        )}
+        aria-hidden
+      />
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-[4.5rem] items-center justify-between md:h-20">
+          <Link href="/" className="relative z-50 flex shrink-0 items-center" aria-label="Summit Flooring — Home">
+            <Image
+              src="/assets/logoSummitFlooring.png"
+              alt=""
+              width={90}
+              height={90}
+              className="h-12 w-auto object-contain md:h-14"
+              priority
+            />
+          </Link>
+
+          <nav ref={navRef} className="hidden items-center gap-1 lg:flex">
             {navigation.map((item) =>
               item.children ? (
-                <div
-                  key={item.name}
-                  className="relative"
-                  ref={
-                    item.name === 'About'
-                      ? aboutDropdownRef
-                      : item.name === 'Services'
-                        ? servicesDropdownRef
-                        : item.name === 'Flooring'
-                          ? flooringDropdownRef
-                          : undefined
-                  }
-                >
+                <div key={item.name} className="relative">
                   <button
                     type="button"
-                    onClick={() => {
-                      if (item.name === 'About') {
-                        setAboutDropdownOpen(!aboutDropdownOpen)
-                        setServicesDropdownOpen(false)
-                        setFlooringDropdownOpen(false)
-                      } else if (item.name === 'Services') {
-                        setServicesDropdownOpen(!servicesDropdownOpen)
-                        setAboutDropdownOpen(false)
-                        setFlooringDropdownOpen(false)
-                      } else if (item.name === 'Flooring') {
-                        setFlooringDropdownOpen(!flooringDropdownOpen)
-                        setAboutDropdownOpen(false)
-                        setServicesDropdownOpen(false)
-                      }
-                    }}
+                    aria-expanded={openMenu === item.name}
+                    onClick={() => setOpenMenu(openMenu === item.name ? null : item.name)}
                     className={cn(
-                      'relative flex items-center gap-1 text-sm font-medium py-2 transition-all duration-200',
-                      "after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-secondary after:transition-all after:duration-200 after:rounded-full",
-                      (item.name === 'About' && aboutDropdownOpen) ||
-                        (item.name === 'Services' && servicesDropdownOpen) ||
-                        (item.name === 'Flooring' && flooringDropdownOpen)
-                        ? 'text-white after:w-full'
-                        : 'text-white/90 hover:text-white after:w-0 hover:after:w-full'
+                      'inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.18em] transition-colors',
+                      openMenu === item.name ? 'text-secondary' : 'text-white/80 hover:text-white',
                     )}
                   >
                     {item.name}
                     <ChevronDown
                       className={cn(
-                        'h-4 w-4 transition-transform',
-                        (item.name === 'About' && aboutDropdownOpen) ||
-                          (item.name === 'Services' && servicesDropdownOpen) ||
-                          (item.name === 'Flooring' && flooringDropdownOpen)
-                          ? 'rotate-180'
-                          : ''
+                        'h-3.5 w-3.5 transition-transform duration-200',
+                        openMenu === item.name && 'rotate-180',
                       )}
                     />
                   </button>
+
                   <div
                     className={cn(
-                      'absolute top-full left-0 pt-2 min-w-[200px] origin-top',
-                      'transition-[opacity,transform] duration-500 ease-out',
-                      (item.name === 'About' && aboutDropdownOpen) ||
-                        (item.name === 'Services' && servicesDropdownOpen) ||
-                        (item.name === 'Flooring' && flooringDropdownOpen)
-                        ? 'opacity-100 visible translate-y-0 scale-100'
-                        : 'opacity-0 invisible pointer-events-none -translate-y-2 scale-[0.97]'
+                      'absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-3 transition-[opacity,transform] duration-200',
+                      openMenu === item.name
+                        ? 'visible translate-y-0 opacity-100'
+                        : 'invisible pointer-events-none -translate-y-1 opacity-0',
                     )}
                   >
-                    <div className="bg-white rounded-lg py-2 border border-gray-100 shadow-xl shadow-primary/20 border-t-2 border-t-secondary overflow-hidden">
+                    <div
+                      className="border border-secondary/30 bg-[#f7f3ec] py-2 shadow-[0_24px_48px_-20px_rgba(0,0,0,0.55)]"
+                      style={{ clipPath: angularClip }}
+                    >
+                      <p className="px-4 pb-2 pt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-secondary-800">
+                        {item.name}
+                      </p>
                       {item.children.map((child) => (
                         <Link
                           key={child.name}
                           href={child.href}
-                          className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm font-medium text-text-dark hover:bg-primary/5 hover:text-primary border-l-2 border-l-transparent hover:border-l-secondary transition-all duration-150"
-                          onClick={() => {
-                            setAboutDropdownOpen(false)
-                            setServicesDropdownOpen(false)
-                            setFlooringDropdownOpen(false)
-                          }}
+                          onClick={() => setOpenMenu(null)}
+                          className="group flex items-center justify-between gap-3 border-l-2 border-transparent px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:border-secondary hover:bg-white/70"
                         >
                           <span>{child.name}</span>
                           {child.badge ? (
-                            <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-text-dark">
+                            <span className="shrink-0 bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">
                               {child.badge}
                             </span>
                           ) : null}
@@ -179,140 +165,148 @@ export function Header() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="inline-flex items-center gap-2 text-sm font-medium text-white/90 hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-secondary after:transition-all hover:after:w-full"
+                  className="px-3 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white/80 transition-colors hover:text-secondary"
                 >
-                  <span>{item.name}</span>
-                  {item.badge ? (
-                    <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-text-dark">
-                      {item.badge}
-                    </span>
-                  ) : null}
+                  {item.name}
                 </Link>
-              )
+              ),
             )}
           </nav>
 
-          {/* Desktop CTA Buttons */}
-          <div className="hidden lg:flex lg:items-center lg:gap-3 flex-shrink-0">
-            {showAdminInHeader && (
+          <div className="hidden items-center gap-4 lg:flex">
+            {showAdminInHeader ? (
               <Link
                 href="/admin"
-                className="flex items-center gap-2 px-3 py-2 text-white/80 hover:text-white text-sm font-medium transition-colors border border-white/30 rounded-md hover:bg-white/10"
+                className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white/55 transition-colors hover:text-white"
                 title="Admin Panel"
               >
-                <Lock className="h-4 w-4" />
+                <Lock className="h-3.5 w-3.5" />
                 Admin
               </Link>
-            )}
-            <Link
-              href="/free-estimate"
-              className="cta-button cta-button-sm whitespace-nowrap"
-            >
-              Get Free Estimate
-            </Link>
+            ) : null}
             <a
               href={SITE_PHONE_TEL}
-              className="cta-button-outline-dark cta-button-sm whitespace-nowrap"
+              className="inline-flex items-center gap-2 text-sm font-medium text-white/85 transition-colors hover:text-secondary"
             >
-              Call Now
+              <Phone className="h-4 w-4 text-secondary" aria-hidden />
+              {SITE_PHONE_DISPLAY}
             </a>
+            <Link href="/free-estimate" className="cta-button cta-button-sm whitespace-nowrap">
+              Free Estimate
+            </Link>
           </div>
 
-          {/* Mobile menu button */}
           <button
             type="button"
-            className="lg:hidden flex flex-col gap-1.5 bg-transparent border-none cursor-pointer p-2 z-50"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle mobile menu"
+            className="relative z-50 flex h-10 w-10 items-center justify-center border border-white/25 text-white transition-colors hover:border-secondary hover:text-secondary lg:hidden"
+            style={{ clipPath: angularClip }}
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
           >
-            <span className={cn(
-              "w-6 h-0.5 bg-white rounded transition-all",
-              mobileMenuOpen && "rotate-45 translate-y-2"
-            )} />
-            <span className={cn(
-              "w-6 h-0.5 bg-white rounded transition-all",
-              mobileMenuOpen && "opacity-0"
-            )} />
-            <span className={cn(
-              "w-6 h-0.5 bg-white rounded transition-all",
-              mobileMenuOpen && "-rotate-45 -translate-y-2"
-            )} />
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <span className="flex flex-col gap-1.5" aria-hidden>
+                <span className="h-px w-5 bg-current" />
+                <span className="h-px w-3.5 bg-current" />
+                <span className="h-px w-5 bg-current" />
+              </span>
+            )}
           </button>
         </div>
+      </div>
 
-        {/* Mobile menu */}
-        <div className={cn(
-          "lg:hidden overflow-hidden transition-all duration-400",
-          mobileMenuOpen ? "max-h-[85vh] overflow-y-auto opacity-100" : "max-h-0 opacity-0"
-        )}>
-          <nav className="py-4 space-y-1">
+      {/* Mobile panel */}
+      <div
+        className={cn(
+          'fixed inset-0 top-[4.5rem] z-40 bg-primary transition-[opacity,visibility] duration-300 md:top-20 lg:hidden',
+          mobileMenuOpen ? 'visible opacity-100' : 'invisible pointer-events-none opacity-0',
+        )}
+      >
+        <div className="flex h-full flex-col overflow-y-auto px-4 pb-10 pt-4 sm:px-6">
+          <p className="mb-6 text-[10px] font-bold uppercase tracking-[0.22em] text-secondary">Menu</p>
+          <nav className="space-y-1">
             {navigation.map((item) =>
               item.children ? (
                 <div key={item.name} className="border-b border-white/10">
-                  <div className="px-4 py-3 text-base font-medium text-white">
+                  <button
+                    type="button"
+                    className="flex w-full items-center justify-between py-4 text-left text-sm font-bold uppercase tracking-[0.16em] text-white"
+                    onClick={() =>
+                      setMobileOpenSection(mobileOpenSection === item.name ? null : item.name)
+                    }
+                    aria-expanded={mobileOpenSection === item.name}
+                  >
                     {item.name}
-                  </div>
-                  <div className="pl-4 pb-2 space-y-1">
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.name}
-                        href={child.href}
-                        className="flex items-center justify-between gap-3 py-2.5 text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 rounded-md px-3 transition-colors"
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        <span>{child.name}</span>
-                        {child.badge ? (
-                          <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-text-dark">
-                            {child.badge}
-                          </span>
-                        ) : null}
-                      </Link>
-                    ))}
+                    <ChevronDown
+                      className={cn(
+                        'h-4 w-4 text-secondary transition-transform',
+                        mobileOpenSection === item.name && 'rotate-180',
+                      )}
+                    />
+                  </button>
+                  <div
+                    className={cn(
+                      'overflow-hidden transition-[max-height,opacity] duration-300',
+                      mobileOpenSection === item.name ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0',
+                    )}
+                  >
+                    <div className="space-y-1 pb-4 pl-1">
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.name}
+                          href={child.href}
+                          className="block border-l border-secondary/40 py-2.5 pl-4 text-sm text-white/75 transition-colors hover:text-secondary"
+                          onClick={() => setMobileMenuOpen(false)}
+                        >
+                          {child.name}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               ) : (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="flex items-center justify-between gap-3 px-4 py-3 text-base font-medium text-white hover:bg-white/10 transition-colors border-b border-white/10"
+                  className="block border-b border-white/10 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <span>{item.name}</span>
-                  {item.badge ? (
-                    <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-text-dark">
-                      {item.badge}
-                    </span>
-                  ) : null}
+                  {item.name}
                 </Link>
-              )
+              ),
             )}
-            <div className="pt-4 space-y-2 px-4">
-              {showAdminInHeader && (
-                <Link
-                  href="/admin"
-                  className="flex items-center justify-center gap-2 w-full px-4 py-3 text-center text-white/90 border border-white/30 rounded-md hover:bg-white/10 transition-all text-sm font-medium"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <Lock className="h-4 w-4" />
-                  Admin
-                </Link>
-              )}
-              <Link
-                href="/free-estimate"
-                className="block w-full cta-button cta-button-sm text-center"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Get Free Estimate
-              </Link>
-              <a
-                href={SITE_PHONE_TEL}
-                className="block w-full cta-button-outline-dark cta-button-sm text-center"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Call Now
-              </a>
-            </div>
           </nav>
+
+          <div className="mt-auto space-y-3 pt-10">
+            <a
+              href={SITE_PHONE_TEL}
+              className="flex items-center justify-center gap-2 border border-white/20 px-4 py-3 text-sm font-medium text-white"
+              style={{ clipPath: angularClip }}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <Phone className="h-4 w-4 text-secondary" aria-hidden />
+              {SITE_PHONE_DISPLAY}
+            </a>
+            <Link
+              href="/free-estimate"
+              className="cta-button block w-full text-center"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Free Estimate
+            </Link>
+            {showAdminInHeader ? (
+              <Link
+                href="/admin"
+                className="flex items-center justify-center gap-2 py-2 text-xs font-bold uppercase tracking-[0.16em] text-white/50"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <Lock className="h-3.5 w-3.5" />
+                Admin
+              </Link>
+            ) : null}
+          </div>
         </div>
       </div>
     </header>
