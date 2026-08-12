@@ -52,6 +52,8 @@ interface EstimateFormProps {
   prefilledDetails?: string
   /** Use a compact layout (fewer fields) for sidebars. */
   compact?: boolean
+  /** Home contact / featured card: 2-col fields, service-first, Summit chrome. */
+  featured?: boolean
   /** Called once after a successful submit (e.g. close parent modal). */
   onSuccess?: () => void
 }
@@ -62,7 +64,13 @@ declare global {
   }
 }
 
-export function EstimateForm({ defaultService, prefilledDetails, compact = false, onSuccess }: EstimateFormProps) {
+export function EstimateForm({
+  defaultService,
+  prefilledDetails,
+  compact = false,
+  featured = false,
+  onSuccess,
+}: EstimateFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
@@ -85,7 +93,7 @@ export function EstimateForm({ defaultService, prefilledDetails, compact = false
 
   useEffect(() => {
     setSubmitError(null)
-  }, [compact, defaultService])
+  }, [compact, defaultService, featured])
 
   useEffect(() => {
     if (prefilledDetails) {
@@ -163,15 +171,32 @@ export function EstimateForm({ defaultService, prefilledDetails, compact = false
 
   if (submitSuccess) {
     return (
-      <div className="rounded-xl border border-green-200 bg-green-50 p-6 sm:p-8 text-center">
-        <h3 className="mb-2 text-xl font-bold text-green-900">You&apos;re on the list</h3>
-        <p className="text-green-800 mb-6 leading-relaxed">
-          We&apos;ll reach out within <strong>one business day</strong>. If your project is urgent, call us now—quotes
-          stay free and there&apos;s no obligation.
+      <div
+        className={
+          featured
+            ? 'border border-secondary/40 bg-secondary-50/80 px-6 py-10 text-center sm:px-8'
+            : 'rounded-xl border border-green-200 bg-green-50 p-6 text-center sm:p-8'
+        }
+        style={
+          featured
+            ? {
+                clipPath:
+                  'polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px))',
+              }
+            : undefined
+        }
+        role="status"
+      >
+        <h3 className={`mb-2 text-xl font-bold ${featured ? 'text-primary' : 'text-green-900'}`}>
+          You&apos;re on the list
+        </h3>
+        <p className={`mb-6 leading-relaxed ${featured ? 'text-text-light' : 'text-green-800'}`}>
+          We&apos;ll reach out within <strong className={featured ? 'text-primary' : undefined}>one business day</strong>.
+          If your project is urgent, call us now — quotes stay free and there&apos;s no obligation.
         </p>
         <a
           href={SITE_PHONE_TEL}
-        className="cta-button mb-4 inline-flex w-full sm:w-auto min-w-[240px] justify-center gap-2 text-base"
+          className="cta-button mb-4 inline-flex w-full min-w-[240px] justify-center gap-2 text-base sm:w-auto"
         >
           <Phone className="h-5 w-5" aria-hidden />
           Call {SITE_PHONE_DISPLAY}
@@ -180,15 +205,29 @@ export function EstimateForm({ defaultService, prefilledDetails, compact = false
     )
   }
 
-  const inputClass = compact
-    ? 'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500'
-    : 'w-full rounded-lg border border-gray-300 px-4 py-2.5 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500'
-  const labelClass = compact
-    ? 'block text-xs font-medium text-gray-700 mb-0.5'
-    : 'block text-sm font-medium text-gray-700 mb-1'
+  const inputClass = featured
+    ? 'w-full border border-primary/15 bg-white px-4 py-3 text-primary shadow-sm transition focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/30'
+    : compact
+      ? 'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500'
+      : 'w-full rounded-lg border border-gray-300 px-4 py-2.5 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500'
+  const labelClass = featured
+    ? 'mb-1.5 block text-xs font-bold uppercase tracking-[0.14em] text-primary/70'
+    : compact
+      ? 'mb-0.5 block text-xs font-medium text-gray-700'
+      : 'mb-1 block text-sm font-medium text-gray-700'
+  const idPrefix = featured ? 'featured' : compact ? 'compact' : 'full'
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className={compact ? 'space-y-3' : 'space-y-4'}>
+    <form onSubmit={handleSubmit(onSubmit)} className={featured ? 'space-y-5' : compact ? 'space-y-3' : 'space-y-4'}>
+      {featured ? (
+        <div className="border-b border-primary/10 pb-4">
+          <p className="text-sm font-medium text-primary">About a minute to complete</p>
+          <p className="mt-1 text-sm text-text-light">
+            Share a few details and we&apos;ll prepare your free estimate.
+          </p>
+        </div>
+      ) : null}
+
       {submitError && (
         <div
           className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
@@ -201,104 +240,12 @@ export function EstimateForm({ defaultService, prefilledDetails, compact = false
         </div>
       )}
 
-      <div>
-        <label htmlFor={compact ? 'name-compact' : 'name'} className={labelClass}>
-          Full name *
-        </label>
-        <input
-          {...register('name')}
-          type="text"
-          id={compact ? 'name-compact' : 'name'}
-          className={inputClass}
-          placeholder="John Doe"
-          autoComplete="name"
-        />
-        {errors.name && (
-          <p className="mt-0.5 text-xs text-red-600">{errors.name.message}</p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor={compact ? 'email-compact' : 'email'} className={labelClass}>
-          Email *
-        </label>
-        <input
-          {...register('email')}
-          type="email"
-          id={compact ? 'email-compact' : 'email'}
-          className={inputClass}
-          placeholder="john@example.com"
-          autoComplete="email"
-        />
-        {errors.email && (
-          <p className="mt-0.5 text-xs text-red-600">{errors.email.message}</p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor={compact ? 'phone-compact' : 'phone'} className={labelClass}>
-          Phone *
-        </label>
-        <input
-          {...register('phone')}
-          type="tel"
-          id={compact ? 'phone-compact' : 'phone'}
-          className={inputClass}
-          placeholder="(720) 555-0100"
-          autoComplete="tel"
-        />
-        {errors.phone && (
-          <p className="mt-0.5 text-xs text-red-600">{errors.phone.message}</p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor={compact ? 'zip-compact' : 'zip'} className={labelClass}>
-          ZIP code *
-        </label>
-        <input
-          {...register('zipCode')}
-          type="text"
-          inputMode="numeric"
-          autoComplete="postal-code"
-          id={compact ? 'zip-compact' : 'zip'}
-          className={inputClass}
-          placeholder={BUSINESS_ADDRESS.postalCode}
-          maxLength={10}
-        />
-        {errors.zipCode && (
-          <p className="mt-0.5 text-xs text-red-600">{errors.zipCode.message}</p>
-        )}
-      </div>
-
       {!compact && (
         <div>
-          <label htmlFor="details" className={labelClass}>
-            Project details {prefilledDetails ? '(from Floor Customizer)' : '(optional)'}
-          </label>
-          <textarea
-            {...register('details')}
-            id="details"
-            rows={prefilledDetails ? 6 : 4}
-            className={inputClass}
-            placeholder="Rooms, timeline, pets, or selections you want us to know about."
-          />
-          {errors.details && (
-            <p className="mt-0.5 text-xs text-red-600">{errors.details.message}</p>
-          )}
-        </div>
-      )}
-
-      {!compact && (
-        <div>
-          <label htmlFor="service" className={labelClass}>
+          <label htmlFor={`${idPrefix}-service`} className={labelClass}>
             What do you need? *
           </label>
-          <select
-            {...register('service')}
-            id="service"
-            className={inputClass}
-          >
+          <select {...register('service')} id={`${idPrefix}-service`} className={inputClass}>
             <option value="">Select a service</option>
             <option value="hardwood-refinishing">Hardwood Refinishing</option>
             <option value="hardwood-installation">Hardwood Installation</option>
@@ -310,26 +257,112 @@ export function EstimateForm({ defaultService, prefilledDetails, compact = false
             <option value="commercial-flooring">Commercial Flooring</option>
             <option value="residential-flooring">Residential Flooring</option>
           </select>
-          {errors.service && (
-            <p className="mt-0.5 text-xs text-red-600">{errors.service.message}</p>
-          )}
+          {errors.service && <p className="mt-0.5 text-xs text-red-600">{errors.service.message}</p>}
+        </div>
+      )}
+
+      <div className={featured ? 'grid grid-cols-1 gap-5 sm:grid-cols-2' : undefined}>
+        <div>
+          <label htmlFor={`${idPrefix}-name`} className={labelClass}>
+            Full name *
+          </label>
+          <input
+            {...register('name')}
+            type="text"
+            id={`${idPrefix}-name`}
+            className={inputClass}
+            placeholder="Jane Smith"
+            autoComplete="name"
+          />
+          {errors.name && <p className="mt-0.5 text-xs text-red-600">{errors.name.message}</p>}
+        </div>
+
+        <div>
+          <label htmlFor={`${idPrefix}-email`} className={labelClass}>
+            Email *
+          </label>
+          <input
+            {...register('email')}
+            type="email"
+            id={`${idPrefix}-email`}
+            className={inputClass}
+            placeholder="jane@example.com"
+            autoComplete="email"
+          />
+          {errors.email && <p className="mt-0.5 text-xs text-red-600">{errors.email.message}</p>}
+        </div>
+      </div>
+
+      <div className={featured ? 'grid grid-cols-1 gap-5 sm:grid-cols-2' : undefined}>
+        <div>
+          <label htmlFor={`${idPrefix}-phone`} className={labelClass}>
+            Phone *
+          </label>
+          <input
+            {...register('phone')}
+            type="tel"
+            id={`${idPrefix}-phone`}
+            className={inputClass}
+            placeholder="(720) 555-0100"
+            autoComplete="tel"
+          />
+          {errors.phone && <p className="mt-0.5 text-xs text-red-600">{errors.phone.message}</p>}
+        </div>
+
+        <div>
+          <label htmlFor={`${idPrefix}-zip`} className={labelClass}>
+            ZIP code *
+          </label>
+          <input
+            {...register('zipCode')}
+            type="text"
+            inputMode="numeric"
+            autoComplete="postal-code"
+            id={`${idPrefix}-zip`}
+            className={inputClass}
+            placeholder={BUSINESS_ADDRESS.postalCode}
+            maxLength={10}
+          />
+          {errors.zipCode && <p className="mt-0.5 text-xs text-red-600">{errors.zipCode.message}</p>}
+        </div>
+      </div>
+
+      {!compact && (
+        <div>
+          <label htmlFor={`${idPrefix}-details`} className={labelClass}>
+            Project details {prefilledDetails ? '(from Floor Customizer)' : '(optional)'}
+          </label>
+          <textarea
+            {...register('details')}
+            id={`${idPrefix}-details`}
+            rows={featured ? 3 : prefilledDetails ? 6 : 4}
+            className={inputClass}
+            placeholder="Rooms, timeline, pets, or anything else we should know."
+          />
+          {errors.details && <p className="mt-0.5 text-xs text-red-600">{errors.details.message}</p>}
         </div>
       )}
 
       <button
         type="submit"
         disabled={isSubmitting}
-        className={`cta-button w-full disabled:opacity-50 disabled:cursor-not-allowed ${compact ? 'py-2.5 text-sm' : 'py-3.5 text-base'}`}
+        className={`cta-button w-full disabled:cursor-not-allowed disabled:opacity-50 ${
+          featured ? 'py-4 text-lg' : compact ? 'py-2.5 text-sm' : 'py-3.5 text-base'
+        }`}
       >
-        {isSubmitting ? 'Sending…' : 'Request my free quote'}
+        {isSubmitting ? 'Sending…' : featured ? 'Get my free estimate →' : 'Request my free quote'}
       </button>
 
-      <p className={`text-center text-gray-500 ${compact ? 'text-[10px]' : 'text-xs'} leading-snug`}>
+      <p
+        className={`text-center leading-snug ${
+          featured ? 'text-xs text-text-light' : compact ? 'text-[10px] text-gray-500' : 'text-xs text-gray-500'
+        }`}
+      >
         No obligation · We never sell your info · Typical reply within one business day
       </p>
       {compact && (
-        <p className="text-[10px] text-gray-500 text-center">
-          <Link href="/free-estimate" className="text-primary font-medium hover:underline">
+        <p className="text-center text-[10px] text-gray-500">
+          <Link href="/free-estimate" className="font-medium text-primary hover:underline">
             Full estimate form →
           </Link>
         </p>

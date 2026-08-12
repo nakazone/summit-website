@@ -105,10 +105,16 @@ export function AboutUs({ asPage = false }: AboutUsProps) {
                 <span className="mt-1 block text-secondary">Trusted in Denver.</span>
               </h2>
               <div className="summit-accent-line mt-6" />
-              <p className="mt-8 text-lg font-medium leading-relaxed text-text-dark">
-                Summit Flooring was founded on a simple idea: every flooring project deserves top-quality
-                craftsmanship and a level of service that&apos;s hard to find in this trade.
-              </p>
+              <blockquote className="relative mt-10 border-l-2 border-secondary pl-5 sm:pl-6">
+                <p className="text-xl font-medium leading-snug tracking-tight text-primary sm:text-2xl sm:leading-snug">
+                  Summit Flooring was founded on a simple idea:
+                </p>
+                <p className="mt-4 text-base leading-relaxed text-text-light sm:text-lg">
+                  every flooring project deserves{' '}
+                  <span className="font-semibold text-primary">top-quality craftsmanship</span> and a
+                  level of service that&apos;s hard to find in this trade.
+                </p>
+              </blockquote>
             </div>
           </div>
 
