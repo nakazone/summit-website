@@ -2,15 +2,10 @@ import Image from 'next/image'
 import { Award, MapPin, Users, Star } from 'lucide-react'
 
 const highlights = [
-  { icon: Award, value: '10+', label: 'Years of Experience' },
+  { icon: Award, value: '7+', label: 'Years of Experience' },
   { icon: MapPin, value: 'Denver Metro', label: 'Service Area' },
   { icon: Users, value: '500+', label: 'Happy Customers' },
   { icon: Star, value: '5-Star', label: 'Rated on Google' },
-]
-
-const milestones = [
-  { year: '2018', place: 'New Jersey', note: 'Founded on the East Coast' },
-  { year: '2022', place: 'Denver, CO', note: 'Headquarters & heart of operations' },
 ]
 
 type AboutUsProps = {
@@ -43,12 +38,12 @@ export function AboutUs({ asPage = false }: AboutUsProps) {
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <span className="summit-section-label mb-4 block text-secondary">About Summit Flooring</span>
             <h1 className="max-w-2xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-[3.25rem]">
-              Craftsmanship rooted in the East Coast.
-              <span className="mt-2 block text-secondary">Elevated in Denver.</span>
+              Top-quality craftsmanship.
+              <span className="mt-2 block text-secondary">Trusted across Denver.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
-              Since 2018, trusted by families and designers who seek elegance, precision, and a truly
-              personalized flooring experience.
+              Serving homeowners, builders, and general contractors who expect reliable work, clear
+              communication, and a finish that lasts.
             </p>
           </div>
         </section>
@@ -107,52 +102,37 @@ export function AboutUs({ asPage = false }: AboutUsProps) {
               <span className="summit-section-label mb-4 block">Our Story</span>
               <h2 className="relative text-3xl font-extrabold leading-tight tracking-tight text-primary sm:text-4xl lg:text-[2.75rem]">
                 Built on craftsmanship.
-                <span className="mt-1 block text-secondary">Elevated in Denver.</span>
+                <span className="mt-1 block text-secondary">Trusted in Denver.</span>
               </h2>
               <div className="summit-accent-line mt-6" />
-
-              <div className="mt-10 space-y-0 border-l-2 border-secondary/40 pl-6">
-                {milestones.map((m) => (
-                  <div key={m.year} className="relative pb-8 last:pb-0">
-                    <span
-                      className="absolute -left-[calc(1.5rem+5px)] top-1 h-2.5 w-2.5 rotate-45 border border-secondary bg-white"
-                      aria-hidden
-                    />
-                    <div className="text-2xl font-black tabular-nums text-primary">{m.year}</div>
-                    <div className="text-sm font-semibold text-secondary">{m.place}</div>
-                    <p className="mt-1 text-sm text-text-light">{m.note}</p>
-                  </div>
-                ))}
-              </div>
+              <p className="mt-8 text-lg font-medium leading-relaxed text-text-dark">
+                Summit Flooring was founded on a simple idea: every flooring project deserves top-quality
+                craftsmanship and a level of service that&apos;s hard to find in this trade.
+              </p>
             </div>
           </div>
 
           <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16">
             <div className="space-y-5 text-text-light">
-              <p className="text-lg font-medium leading-relaxed text-text-dark">
-                Since 2018, Summit Flooring has been dedicated to transforming homes with craftsmanship,
-                passion, and integrity. What began as a small dream on the East Coast has grown into a
-                company trusted by families and designers who seek elegance, precision, and a truly
-                personalized experience.
+              <p>
+                With professionals bringing more than 7 years of hands-on experience to every job, we set
+                out to raise the standard — for homeowners and industry partners alike.
               </p>
               <p>
-                Born in New Jersey, our work has brought life to high-end residences across NJ, NY, PA,
-                and CO — from the iconic streets of Manhattan to the serene luxury of the Hamptons,
-                Rumson, and Colts Neck. In 2022, we brought this legacy of excellence to Denver,
-                Colorado, making it our new home and the heart of our operations.
+                From hardwood installation, sanding, and refinishing to LVP, laminate, and engineered
+                flooring, our team applies the same care and precision to every project, whether
+                we&apos;re working one-on-one with a homeowner or supporting builders and general
+                contractors on larger jobs.
               </p>
             </div>
             <div className="space-y-5 text-text-light">
               <p>
-                At Summit Flooring, we believe that a floor is more than a surface — it is the
-                foundation of every memory created inside a home. That is why our team takes the time to
-                understand each project with care, honesty, and technical expertise. Every detail
-                matters, and every client&apos;s vision becomes our mission.
+                We know trust is earned one floor at a time, and that&apos;s how we&apos;ve built our
+                reputation across Denver, CO and the surrounding area.
               </p>
               <p className="border-l-2 border-secondary pl-5 font-medium italic text-text-dark">
-                Our promise is simple: deliver exceptional quality, clear communication, and an
-                experience centered on trust. Because for us, your home isn&apos;t just a project — it&apos;s a
-                place where life happens.
+                Today, Summit Flooring stands as a trusted name for both residential clients and trade
+                partners who expect reliable work, clear communication, and a finish that lasts.
               </p>
             </div>
           </div>
@@ -162,15 +142,20 @@ export function AboutUs({ asPage = false }: AboutUsProps) {
               const Icon = item.icon
               const isStar = Icon === Star
               return (
-              <div key={index} className="flex flex-col gap-2 px-5 py-6 sm:px-8 sm:py-8">
-                <Icon
-                  className={`h-5 w-5 text-secondary ${isStar ? 'fill-secondary' : ''}`}
-                  aria-hidden
-                />
-                <span className="text-2xl font-black tabular-nums text-primary sm:text-3xl">{item.value}</span>
-                <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">{item.label}</p>
-              </div>
-            )})}
+                <div key={index} className="flex flex-col gap-2 px-5 py-6 sm:px-8 sm:py-8">
+                  <Icon
+                    className={`h-5 w-5 text-secondary ${isStar ? 'fill-secondary' : ''}`}
+                    aria-hidden
+                  />
+                  <span className="text-2xl font-black tabular-nums text-primary sm:text-3xl">
+                    {item.value}
+                  </span>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">
+                    {item.label}
+                  </p>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
