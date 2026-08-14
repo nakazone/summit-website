@@ -56,7 +56,7 @@ export function Footer() {
               flooring experts serving medium to high-end homes across the metro area.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              {['Licensed', 'Insured', '10+ Years'].map((badge) => (
+              {['Licensed', 'Insured', '7+ Years'].map((badge) => (
                 <span
                   key={badge}
                   className="border border-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white/80"
